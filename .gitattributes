@@ -1,0 +1,15 @@
+* text=auto
+*.c   text eol=lf
+*.h   text eol=lf
+*.vhd text eol=lf
+*.v   text eol=lf
+*.py  text eol=lf
+*.m   text eol=lf
+*.md  text eol=lf
+*.tcl text eol=lf
+*.xdc text eol=lf
+*.slx binary
+*.mat binary
+*.pdf binary
+*.png binary
+*.xsa binary
