@@ -1,0 +1,40 @@
+/* FICHIER GENERE par tools/gen_mech_matrices.py - ne pas editer a la main.
+ * Modele mecanique 2 masses, Tustin, Ts = 1.000e-05 s
+ * Jm=0.014 JL=0.05 Bml=0.25 Ks=0.3 kt=0.3
+ * x = [wm ; wL ; theta_s]   u = [Te ; TL]
+ */
+#ifndef MECH_MATRICES_H
+#define MECH_MATRICES_H
+
+#define MECH_TS_S   (1.00000000000000008e-05)
+#define MECH_JM     (0.014)
+#define MECH_JL     (0.05)
+#define MECH_BML    (0.25)
+#define MECH_KS     (0.3)
+#define MECH_KT     (0.3)
+
+/* TL applique a la charge (enonce) */
+static const double MECH_AD_TL_LOAD[3][3] = {
+    {  9.99821447906075855e-01,  1.78552093923972963e-04, -2.14261227141404658e-04 },
+    {  4.99945862987124292e-05,  9.99950005413701382e-01,  5.99931435995933095e-05 },
+    {  9.99885726659888605e-06, -9.99885726659888775e-06,  9.99999998628728126e-01 }
+};
+static const double MECH_BD_TL_LOAD[3][2] = {
+    {  7.14221945680741416e-04, -1.78552093923972976e-08 },
+    {  1.78552093923972976e-08, -1.99995000541370129e-04 },
+    {  3.57102045235674559e-09,  9.99885726659888890e-10 }
+};
+
+/* TL applique au rotor (Simulink fourni) */
+static const double MECH_AD_TL_MOTOR[3][3] = {
+    {  9.99821447906075855e-01,  1.78552093923972963e-04, -2.14261227141404658e-04 },
+    {  4.99945862987124292e-05,  9.99950005413701382e-01,  5.99931435995933095e-05 },
+    {  9.99885726659888605e-06, -9.99885726659888775e-06,  9.99999998628728126e-01 }
+};
+static const double MECH_BD_TL_MOTOR[3][2] = {
+    {  7.14221945680741416e-04, -7.14221945680741416e-04 },
+    {  1.78552093923972976e-08, -1.78552093923972976e-08 },
+    {  3.57102045235674559e-09, -3.57102045235674559e-09 }
+};
+
+#endif /* MECH_MATRICES_H */
