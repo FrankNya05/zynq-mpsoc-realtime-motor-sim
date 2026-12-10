@@ -16,6 +16,11 @@
  * Options de compilation (symboles du compilateur dans Vitis) :
  *   BENCH_ONLY   mesure isolee de mech_step puis arret (carte sans bitstream)
  *   SYNC_PAR_IRQ 1 = interruption top_10us (defaut), 0 = scrutation de NUM_PAS
+ *   DOUBLURE_FPGA sans FPGA : l'A53 cadence lui-meme les pas de 10 us (compteur
+ *                generique) et calcule le buck (doublure_fpga.c, coefficients du
+ *                module fpga). Lit `rapport` en memoire partagee (R5 coeur 0) et
+ *                publie i_a, omega_m, omega_L, num_pas comme en mode normal.
+ *                Permet de tester R5 + reseau + PC sur la carte sans le .xsa.
  */
 #include <stdint.h>
 #include "xparameters.h"
@@ -30,9 +35,21 @@
 
 #include "mech_model.h"
 #include "interfaces_a53.h"
+#ifdef DOUBLURE_FPGA
+#include "doublure_fpga.h"
+#endif
 
+#ifdef DOUBLURE_FPGA          /* pas de FPGA : pas d'interruption top_10us */
+#undef SYNC_PAR_IRQ
+#define SYNC_PAR_IRQ 0
+#endif
 #ifndef SYNC_PAR_IRQ
 #define SYNC_PAR_IRQ 1
+#endif
+/* Couple resistif accepte depuis la memoire partagee (au-dela : valeur ignoree).
+ * La memoire n'est pas initialisee a la mise sous tension. */
+#ifndef TL_MAX_N_M
+#define TL_MAX_N_M 50.0f
 #endif
 #ifndef BENCH_STEPS
 #define BENCH_STEPS 200000U
@@ -228,6 +245,22 @@ static void bench_step(void)
                (unsigned)cmin, (unsigned)(csum / BENCH_STEPS), (unsigned)cmax);
     xil_printf("Max (compteur generique): %u ns  -> budget 10000 ns\r\n", cnt_to_ns(nmax));
     xil_printf("Controle : wm final = %d mrad/s\r\n", (int)(m.wm * 1000.0));
+#ifdef DOUBLURE_FPGA
+    {
+        doublure_fpga_t d;
+        doublure_fpga_init(&d);
+        uint64_t dmax = 0, dsum = 0;
+        for (uint32_t i = 0; i < 20000U; i++) {
+            uint64_t k0 = cyc_now();
+            (void)doublure_fpga_pas_10us(&d, 75U, 30.0);
+            uint64_t k = cyc_now() - k0;
+            if (k > dmax) dmax = k;
+            dsum += k;
+        }
+        xil_printf("Doublure FPGA (50 sous-pas) : moy %u, max %u cycles\r\n",
+                   (unsigned)(dsum / 20000U), (unsigned)dmax);
+    }
+#endif
 #endif
 }
 
@@ -250,6 +283,55 @@ int main(void)
 #endif
 
     mech_init(&m);
+
+#ifdef DOUBLURE_FPGA
+    doublure_fpga_t fpga;
+    doublure_fpga_init(&fpga);
+    const uint64_t periode = g_cnt_hz / 100000ULL;     /* 10 us en ticks */
+    double e_V = 0.0;
+    uint32_t duree_max = 0, manques = 0, nb = 0;
+    xil_printf("Mode DOUBLURE_FPGA : l'A53 cadence les pas et calcule le buck.\r\n");
+    xil_printf("Boucle temps reel demarree (plus d'affichage).\r\n");
+    uint64_t echeance = cnt_now() + periode;           /* apres les affichages */
+
+    for (;;) {
+        while ((int64_t)(cnt_now() - echeance) < 0) { }
+        uint64_t t0 = cnt_now();
+        echeance += periode;
+        if ((int64_t)(t0 - echeance) >= 0) {           /* en retard d'un pas ou plus */
+            manques++;
+            echeance = t0 + periode;
+        }
+
+        /* i_a "fige au top" = sortie de la doublure au pas precedent */
+        double i_a_A = fpga.x[2];
+        if (MEM_PARTAGEE->compteur_consignes != 0U) {
+            float c = MEM_PARTAGEE->couple_resistif_N_m;
+            if (c >= 0.0f && c <= TL_MAX_N_M) t_l_N_m = c;   /* rejette NaN et valeurs aberrantes */
+        }
+
+        mech_step(&m, i_a_A, (double)t_l_N_m);
+        e_V = KE_V_S_RAD * m.wm;
+
+        MEM_PARTAGEE->i_a_A         = (float)i_a_A;
+        MEM_PARTAGEE->omega_m_rad_s = (float)m.wm;
+        MEM_PARTAGEE->omega_L_rad_s = (float)m.wl;
+        DMB();
+        MEM_PARTAGEE->num_pas = fpga.num_pas;
+
+        /* Le "FPGA" calcule les 10 us suivants avec le rapport du R5 coeur 0 */
+        (void)doublure_fpga_pas_10us(&fpga, MEM_PARTAGEE->rapport, e_V);
+
+        uint32_t duree = cnt_to_ns(cnt_now() - t0);
+        if (duree > duree_max) duree_max = duree;
+        nb++;
+        g_diag.duree_pas_ns     = duree;
+        g_diag.duree_pas_max_ns = duree_max;
+        g_diag.latence_max_ns   = 0;
+        g_diag.pas_manques      = manques;
+        g_diag.nb_pas           = nb;
+    }
+#else
     {
         uint32_t bas, haut;
         double_vers_q16_32(0.0, &bas, &haut);
@@ -282,8 +364,10 @@ int main(void)
         uint32_t ia_bas  = Xil_In32(FPGA_BASE_ADDR + REG_IA_BAS);
         uint32_t ia_haut = Xil_In32(FPGA_BASE_ADDR + REG_IA_HAUT);
         double   i_a_A   = q16_32_vers_double(ia_bas, ia_haut);
-        if (MEM_PARTAGEE->compteur_consignes != 0U)      /* 0 = jamais ecrit */
-            t_l_N_m = MEM_PARTAGEE->couple_resistif_N_m;
+        if (MEM_PARTAGEE->compteur_consignes != 0U) {    /* 0 = jamais ecrit */
+            float c = MEM_PARTAGEE->couple_resistif_N_m;
+            if (c >= 0.0f && c <= TL_MAX_N_M) t_l_N_m = c;   /* rejette NaN et valeurs aberrantes */
+        }
 
         /* 3. Modele mecanique */
         mech_step(&m, i_a_A, (double)t_l_N_m);
@@ -316,5 +400,6 @@ int main(void)
         g_diag.pas_manques      = manques;
         g_diag.nb_pas           = nb;
     }
+#endif /* DOUBLURE_FPGA */
     return 0;
 }

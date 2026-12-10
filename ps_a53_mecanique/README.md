@@ -35,6 +35,8 @@ atteint environ 17 rad (5 N·m / 0,3), et l'écart dépasse un tour : erreur de 
 | `src/interfaces_a53.h` | registres du FPGA, format Q16.32, `memoire_partagee_t` : **repris de `docs/interfaces.md`** |
 | `src/main.c` | application : synchronisation sur `top_10us`, échanges FPGA / mémoire partagée, mesure du temps |
 | `src/lscript.ld` | script de liaison Vitis ; DDR de l'A53 à partir de `0x0800_0000` (zone partagée exclue) |
+| `src/doublure_fpga.c`, `.h` | mode `DOUBLURE_FPGA` : l'A53 calcule le buck à la place du FPGA (voir plus bas) |
+| `src/buck_coeffs_doublure.h` | coefficients de `fpga/src/buck_coeffs_pkg.vhd` convertis de Q.32 en `double` (généré) |
 
 ## Pas de 10 µs (`main.c`)
 
@@ -47,6 +49,33 @@ atteint environ 17 rad (5 N·m / 0,3), et l'écart dépasse un tour : erreur de 
 
 Diagnostic temporel (durée du pas, pire cas, latence ISR → calcul, pas manqués) dans la variable `g_diag`,
 lisible au débogueur. Aucun affichage console dans la boucle.
+
+## Mode `DOUBLURE_FPGA` : tester R5 + réseau + PC sans le `.xsa` du FPGA
+
+Tant que le FPGA n'a pas son interface AXI-Lite, l'A53 peut **jouer le rôle du FPGA** :
+
+- il cadence lui-même les pas de 10 µs (compteur générique, pas d'interruption) ;
+- à chaque pas, il calcule le modèle mécanique, publie `i_a_A`, `omega_m_rad_s`, `omega_L_rad_s` puis `num_pas`
+  en mémoire partagée **exactement comme en mode normal** ;
+- puis il calcule le buck sur les 10 µs suivants (50 sous-pas de 200 ns, MLI 20 kHz, mêmes coefficients et même
+  algorithme que `fpga/sim/modele_bit_a_bit.py`, en `double`) avec le **`rapport` lu en mémoire partagée**.
+
+Écart avec le modèle entier au bit près du FPGA : 1·10⁻⁷ A sur `i_a` en boucle ouverte, 0,0 rad/s sur ω_L en boucle
+fermée sur 12 s. Sur la carte : pas complet de 4,0 µs au pire (40 % de 10 µs), aucun pas manqué.
+
+**Attention :** la mémoire partagée n'est pas initialisée à la mise sous tension. Le R5 cœur 1 doit écrire
+`couple_resistif_N_m` puis `compteur_consignes` au démarrage, et le R5 cœur 0 doit écrire `rapport = 0`.
+L'A53 ignore un couple hors de [0 ; 50] N·m.
+
+Ce que les autres modules font dans ce mode :
+
+| Module | En mode normal | En mode doublure |
+|---|---|---|
+| r5-controle | lit `IA` dans les registres, écrit `RAPPORT` dans le registre **et** en mémoire partagée | lit `i_a_A` en mémoire partagée, écrit `rapport` en mémoire partagée (déjà prévu par le contrat) |
+| r5-controle | se synchronise sur `top_10us` | se synchronise en scrutant `num_pas` en mémoire partagée |
+| r5-comm, PC | inchangé | inchangé |
+
+Activer : symbole `DOUBLURE_FPGA` dans Vitis (le `.xsa` « PS seulement » suffit, aucun bitstream requis).
 
 ## Compiler et lancer (Vitis 2022.2)
 
@@ -67,6 +96,8 @@ lisible au débogueur. Aucun affichage console dans la boucle.
 | 3 états ≡ 4 états de `Matrix_mec.m` sans modulo | écart 9·10⁻⁹ rad/s |
 | Matrices recalculées dans MATLAB R2024b | identiques (2·10⁻¹⁶) |
 | **Carte (2 déc. 2026)**, A53 à 1,2 GHz, 200 000 pas, IRQ masquées | `mech_step` : 63 cycles (52 ns) typique, **max 516 ns** (5,3 % de 10 µs), 1,47 µs cache froid ; résultat identique au PC |
+| **Carte (9 déc. 2026)**, version conforme à `docs/interfaces.md`, programme à `0x0800_0000` | compile avec le BSP Vitis ; `mech_step` 63 cycles typique, max 72 cycles ; résultat identique au PC |
+| **Carte (10 déc. 2026), mode `DOUBLURE_FPGA`**, `rapport` = 75/250 et T_L = 5 N·m écrits en mémoire partagée | i_a = 16,667 A, ω_L = 99,440 rad/s (valeurs attendues sur PC : 16,667 A et 99,440 rad/s) ; 1 495 211 pas, **0 pas manqué** ; pas complet (mécanique + buck) **3,6 µs en moyenne, 4,0 µs au pire (40 % du pas)** |
 | **Co-simulation** avec les coefficients de `fpga/src/buck_coeffs_pkg.vhd` (calcul entier au bit près, 200 ns, MLI 250 pas) + ce code, formats Q16.32 de `docs/interfaces.md`, PI de vitesse et de courant | échelon 0 → 100 rad/s puis T_L 5 → 15 N·m : ω_L identique à la simulation en flottant à 0,14 rad/s près sur 12 s |
 
 ## Points à confirmer
