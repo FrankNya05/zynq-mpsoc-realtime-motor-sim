@@ -12,6 +12,7 @@ Ts_elec = 200e-9;   % modèle électrique (FPGA)
 Ts_meca = 10e-6;    % modèle mécanique (A53)
 Ts      = Ts_meca;  % nom utilisé par certains blocs repris du modèle de l'enseignant
 Ts_courant = 50e-6; % boucle de courant (décision D1 : 50 µs = option B, 10 µs = option A)
+Ts_vitesse = 1e-3;  % boucle de vitesse (décision D2 : multiple entier de Ts_courant, ici 20 fois)
 
 %% Moteur et convertisseur
 R    = 0.00908;   % résistance d'induit [ohm]
@@ -34,6 +35,18 @@ T_res  = 5;       % couple résistif par défaut [N.m]
 i_regime = T_res/ke;               % courant qui équilibre le couple résistif [A]
 v_regime = e_regime + R*i_regime;  % tension moyenne nécessaire aux bornes du moteur [V]
 d_regime = v_regime/Vdc;           % rapport cyclique correspondant [-]
+
+%% Moteur à l'arrêt, maintenu en équilibre contre le couple résistif (départ des essais de vitesse)
+v_arret = R*i_regime;              % tension nécessaire à vitesse nulle (e = 0) [V]
+d_arret = v_arret/Vdc;             % rapport cyclique correspondant [-]
+
+%% Boucle de vitesse
+I_max  = 50;                       % limite du courant demandé [A] (décision D4)
+Te_max = ke*I_max;                 % couple maximal demandé par le PI de vitesse [N.m]
+% Gains du PI de vitesse : réglés avec PID Tuner, boucle de courant en position idéale
+% (Manual Switch sur ia* dans reglage_pi_vitesse.slx), cible ~0,1 s, Transient Behavior 0,783.
+% Validés ensuite avec la boucle de courant réelle (option B1 + compensation de la f.c.é.m.).
+Kp_w = 1.57; Ki_w = 0.5315;
 
 %% Boucle de courant : gains du PI et amortissement actif
 % Option A : PI seul (gains PID Tuner). Option B : PI + amortissement actif, terme -Ka*(iLb - ia).
