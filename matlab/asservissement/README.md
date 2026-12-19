@@ -8,7 +8,7 @@ Modèles et scripts de conception de l'asservissement de vitesse : boucle de cou
 | `generer_matrices.m` | Discrétise les modèles d'état du buck (pas `Ts_elec`) et de la mécanique (pas `Ts_meca`) → `BUCK.mat`, `MEC.mat` (non versionnés, régénérés automatiquement) |
 | `reglage_pi_courant.slx` | Modèle **moyen** du buck et de l'induit (linéaire, sans commutation) bouclé par le PI de courant, avec l'amortissement actif optionnel ; sert au réglage (*PID Tuner*) |
 | `reglage_pi_vitesse.slx` | Modèle moyen complet (boucle de courant + boucle de vitesse + mécanique à deux masses) avec compensation de la f.c.é.m. ; un *Manual Switch* remplace la boucle de courant par une boucle idéale (`ia = ia*`) pour le réglage du PI de vitesse |
-| `asservissement_cascade.slx` | Modèle complet multicadence : buck et MLI à 200 ns (comme le FPGA), mécanique à 10 µs (comme l'A53), contrôleur à sa cadence ; sert à la vérification |
+| `asservissement_cascade.slx` | Modèle complet multicadence : buck commuté et MLI à 200 ns (comme le FPGA), mécanique à 10 µs (comme l'A53). Le sous-système `Controleur_R5` contient tout ce que calcule le R5 (référence du code C) ; démarrage à froid (états du procédé à zéro) |
 | `validation_option_B/` | Vérification en Python de l'amortissement actif (pôles, robustesse, réponses temporelles) |
 
 ## Prérequis
@@ -48,3 +48,12 @@ de courant environ 100 fois plus rapide. Il nécessite la mesure de `i_Lb`.
   chute d'environ 3 rad/s, retour lent.
 - Avec le réglage A, la cascade ne fonctionne pas : sans compensation, la tension ne monte pas assez vite pour suivre la f.c.é.m. ;
   avec compensation, la boucle oscille. L'option B est retenue.
+
+## Validation sur le modèle commuté (`asservissement_cascade.slx`)
+
+- `Controleur_R5` reçoit les mesures que le R5 recevra : ω_L*, ω_L, ω_m, i_a et `iL_neg`.
+- **Convention de signe :** le premier état du modèle du buck (et la sortie `x_il_neg` du FPGA) vaut **−i_Lb**.
+  Le contrôleur calcule `i_Lb = −iL_neg`. Avec le mauvais signe, l'amortissement actif devient une résistance négative
+  et entretient la résonance du filtre.
+- Résultat (B1, démarrage à froid) : la réponse de vitesse et de courant reproduit celle du modèle moyen
+  (montée limitée à 50 A, dépassement d'environ 2 %, échelon de couple rejeté), sans résonance visible.
