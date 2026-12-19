@@ -23,6 +23,22 @@ Convention de signe : le FPGA fournit `x_il_neg` = −i_Lb ; le contrôleur reç
 Le retard d'une période MLI (bloc *Unit Delay* de Simulink) n'est pas dans le code : il est réalisé par le matériel,
 le FPGA appliquant le rapport écrit au `top_mli` suivant.
 
+## Application R5 (`r5/`)
+
+| Fichier | Rôle |
+|---|---|
+| `main.c` | Application bare-metal du R5 cœur 0 : interruption du timer TTC0 à 20 kHz → `controle_pas()` ; mesure au compteur de cycles de la durée de calcul et de la période ; résultats envoyés par l'UART à la fin de l'essai. `ESSAI_REJEU` choisit les mesures : journal Simulink (1) ou valeurs fixes (0) |
+| `generer_journal_c.py` | Convertit `test_pc/journal_controleur.csv` (journal Simulink) en `journal_simulink.c/.h` (générés, non versionnés) |
+| `analyse_temps.py` | Essai de temps (`ESSAI_REJEU = 0`) : histogrammes de durée et de période (`temps_execution_r5.png`) |
+| `analyse_rejeu.py` | Test unitaire (`ESSAI_REJEU = 1`) : d calculé par le R5 superposé à celui de Simulink, écart et temps (`rejeu_r5_simulink.png`) |
+
+Projet Vitis 2022.2 (non versionné) : plateforme créée à partir du XSA de l'exemple de l'enseignant, domaine
+*standalone* sur `psu_cortexr5_0`, application dont les sources sont des **liens** vers `src/` et `r5/main.c`
+(une seule copie du code, celle du dépôt).
+
+Provisoire : la source d'interruption (TTC0) et les fonctions `lire_mesures()` / `ecrire_rapport()` seront remplacées
+à l'intégration (interruption `top_10us` du FPGA, registres AXI-Lite, mémoire partagée).
+
 ## Vérification
 
 `test_pc/` : banc d'essai sur PC qui compare le code C à Simulink en rejouant les entrées enregistrées.
