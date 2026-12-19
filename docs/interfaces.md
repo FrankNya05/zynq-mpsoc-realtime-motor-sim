@@ -20,8 +20,8 @@ Document de référence pour tous les échanges entre unités de calcul. Toute m
 
 Déroulement d'un pas de 10 µs :
 
-1. Le FPGA émet `top_10us` et fige les valeurs de sortie dans ses registres (`IA`, `NUM_PAS`).
-2. L'A53 et le R5 cœur 0 reçoivent l'interruption et lisent `IA` dans les registres du FPGA.
+1. Le FPGA émet `top_10us` et fige les valeurs de sortie dans ses registres (`IA`, `IL`, `NUM_PAS`).
+2. L'A53 et le R5 cœur 0 reçoivent l'interruption et lisent `IA` dans les registres du FPGA ; le R5 cœur 0 lit aussi `IL`.
 3. L'A53 calcule ω_m et ω_L, écrit `E` (f.c.é.m.) dans le FPGA et les vitesses en mémoire partagée.
 4. Le R5 cœur 0 calcule `d` et l'écrit dans `RAPPORT` ; le FPGA l'applique au prochain `top_mli`.
 5. Le R5 cœur 1 lit la mémoire partagée toutes les 1 ms et range l'échantillon dans son tampon circulaire.
@@ -31,6 +31,7 @@ Déroulement d'un pas de 10 µs :
 | Signal | Producteur → consommateur(s) | Unité | Format | Support | Période |
 |---|---|---|---|---|---|
 | Courant d'induit `i_a` | FPGA → R5, A53 | A | Registre FPGA : 48 bits signé, 32 après la virgule ; converti en `float` par le processeur lecteur | Registres AXI-Lite du FPGA | 10 µs (valeur figée au `top_10us`) |
+| Courant de l'inductance du buck `i_Lb` | FPGA → R5 cœur 0 | A | Registre FPGA : 48 bits signé, 32 après la virgule, **de signe inversé** (le FPGA fournit `x_il_neg` = −i_Lb) ; le lecteur convertit en `float` puis change le signe | Registres AXI-Lite du FPGA | 10 µs (valeur figée au `top_10us`) |
 | f.c.é.m. `e` | A53 → FPGA | V | 48 bits signé, 32 après la virgule | Registres AXI-Lite du FPGA | 10 µs |
 | Vitesse du rotor `ω_m` | A53 → R5 | rad/s | `float` (32 bits) | Mémoire partagée | 10 µs |
 | Vitesse de la charge `ω_L` | A53 → R5 | rad/s | `float` (32 bits) | Mémoire partagée | 10 µs |
@@ -52,8 +53,12 @@ Adresse de base : attribuée par le *block design* (à confirmer). Tous les regi
 | 0x0C | `E_HAUT` | écriture | bits 47..32 de `e` ; l'écriture de ce mot valide la nouvelle valeur |
 | 0x10 | `RAPPORT` | écriture | bits 7..0 : rapport cyclique, 0 à 250 |
 | 0x14 | `NUM_PAS` | lecture | compteur de pas de 10 µs, incrémenté à chaque `top_10us` |
+| 0x18 | `IL_BAS` | lecture | bits 31..0 de `x_il_neg` (= −i_Lb), figés au `top_10us` |
+| 0x1C | `IL_HAUT` | lecture | bits 47..32 de `x_il_neg`, étendus en signe sur 32 bits |
 
-Figer `IA` au `top_10us` garantit que l'A53 et le R5 cœur 0 lisent la même valeur pendant tout le pas.
+Figer `IA` et `IL` au `top_10us` garantit que l'A53 et le R5 cœur 0 lisent la même valeur pendant tout le pas.
+
+`IL` suit exactement le modèle de `IA` (même format, même instant de capture). Le FPGA fournit −i_Lb, l'état 0 de son modèle d'état ; le R5 cœur 0 retrouve le courant de l'inductance ainsi : `i_Lb_A = -(float)(int64_t)(((uint64_t)IL_HAUT << 32) | IL_BAS) / 4294967296.0f`.
 
 ## Carte mémoire partagée
 
