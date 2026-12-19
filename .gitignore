@@ -18,6 +18,8 @@
 *.ltx
 NA/
 *.xsa
+# Exception : le .xsa de reference du module FPGA (seul dossier autorise : vivado/)
+!vivado/*.xsa
 *.xpr
 
 # ---------- Vitis ----------
