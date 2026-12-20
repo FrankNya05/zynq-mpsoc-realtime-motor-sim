@@ -15,7 +15,11 @@ NS_PAR_CYCLE = 2.0
 lignes = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()
 debut = max(i for i, l in enumerate(lignes) if l == "DEBUT_DONNEES") + 2
 fin = max(i for i, l in enumerate(lignes) if l == "FIN_DONNEES")
-D = np.array([[int(v) for v in l.split(",")] for l in lignes[debut:fin]], dtype=float)
+brutes = [l.split(",") for l in lignes[debut:fin]]
+valides = [b for b in brutes if len(b) == 9]
+if len(valides) != len(brutes):
+    print("%d ligne(s) incomplète(s) ignorée(s) (caractères perdus sur l'UART)" % (len(brutes) - len(valides)))
+D = np.array([[int(v) for v in b] for b in valides], dtype=float)
 
 t = D[:, 0] * TS
 consigne, omega_L, omega_m = D[:, 1] / 1e3, D[:, 2] / 1e3, D[:, 3] / 1e3
