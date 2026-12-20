@@ -33,6 +33,7 @@ fprintf(fid, '#define NB_SORTIES 3\n\n');
 
 fprintf(fid, '#define TS_MEC %.17g\n', Ts);
 fprintf(fid, '#define KT_MEC %.17g\n', kt);
+fprintf(fid, '#define KE_MEC 0.3\n');
 fprintf(fid, '#define TL_INITIAL %.17g\n\n', TL);
 
 %% 5. Exportation des matrices discrètes

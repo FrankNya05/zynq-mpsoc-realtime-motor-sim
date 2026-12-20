@@ -21,6 +21,22 @@ Implémentation du modèle mécanique à trois états sur le Cortex-A53 de la ZU
 - Optimisation du compilateur avec `-O2`.
 - Exécution périodique à 100 kHz.
 - Calcul de la force contre-électromotrice (FCEM).
+- Intégration avec le FPGA (`vivado/carte_axi_buck.xsa`) : synchronisation sur l'interruption `top_10us`, lecture de `IA`, écriture de `E`, publication en mémoire partagée (19 déc.).
+- Passage au modèle de `Matrix_mec.m` et du Simulink fournis : frottement `Bml` dans l'arbre (19 déc.).
+
+## Modèle retenu : frottement dans l'arbre
+
+Équations (états ω_m, ω_L, θ_s ; entrées Te = kt·i_a et T_L, appliqué à la charge) :
+
+```
+Jm·dω_m/dt = Te − Ks·θ_s − Bml·(ω_m − ω_L)
+JL·dω_L/dt =      Ks·θ_s + Bml·(ω_m − ω_L) − T_L
+dθ_s/dt    = ω_m − ω_L
+```
+
+Jm = 0,014 ; JL = 0,05 ; Ks = 0,3 ; Bml = 0,25 ; kt = ke = 0,3. La figure 3 de l'énoncé montre un frottement B·ω_L entre la charge et le bâti, mais `Matrix_mec.m` et le modèle Simulink fournis placent l'amortissement dans l'arbre. L'énoncé indique que « les équations associées sont fournies dans le modèle Simulink », et la validation se fait contre ce Simulink : c'est donc ce modèle qui est retenu (question posée à l'enseignant). La version précédente (frottement vers le bâti) est conservée dans le repère `v1.0-blocs-independants`.
+
+Vérification sur PC : le modèle à 3 états donne les mêmes ω_m et ω_L que le `Matrix_mec.m` à 4 états de l'enseignant, à 1,8·10⁻⁹ rad/s près sur 2 s.
 
 ## Entrées et sorties
 
@@ -34,9 +50,49 @@ Sorties :
 - Angle de torsion `theta_s` (rad).
 - Force contre-électromotrice `e` (V).
 
-## Résultats expérimentaux
+## Application (`src/main_integration.c`)
 
-Test indépendant de 30 secondes sur la ZUBoard.
+Toutes les 10 µs, sur l'interruption 121 (`top_10us`, réglée en front montant) :
+
+1. lecture de `IA_BAS` puis `IA_HAUT` et de `NUM_PAS` (registres du FPGA à `0x8000_0000`) ;
+2. lecture du couple résistif en mémoire partagée s'il a changé (entre 0 et 50 N·m), sinon 5 N·m ;
+3. `Mechanical_Step(ia, TL, &sorties)` ;
+4. écriture de e = 0,3·ω_m en Q16.32 dans `E_BAS` puis `E_HAUT` ;
+5. écriture de `i_a_A`, `omega_m_rad_s`, `omega_L_rad_s` puis `num_pas` à `0x0700_0000` (zone non cacheable).
+
+Aucun affichage pendant la boucle. Le temps de calcul, le retard après l'interruption, les tops manqués, les sauts de `NUM_PAS` et les dépassements sont mesurés.
+
+| Mode (symbole de compilation) | Rapport cyclique | Durée |
+|---|---|---|
+| TEST (par défaut) | écrit par l'A53 : 125 (50 %) | 10 s, puis bilan sur la console série |
+| `MODE_EQUIPE` | écrit par le R5 cœur 0 | sans fin, sans affichage |
+
+`src/lscript.ld` : DDR de l'A53 à partir de `0x0800_0000`, pour laisser libres la mémoire partagée (`0x0700_0000`) et la mémoire des R5.
+
+Lancement dans Vitis 2022.2 : plateforme créée à partir de `vivado/carte_axi_buck.xsa`, domaine *standalone* sur `psu_cortexa53_0`, compilation -O2. Configuration de lancement : *Reset entire system*, *Program FPGA*, *Run psu_init* et *PL Powerup* cochés, *Use FSBL flow* décoché (aucun FSBL dans la plateforme).
+
+## Résultats de l'intégration avec le FPGA (19 déc., mode TEST)
+
+Rapport cyclique de 125 (50 %), T_L = 5 N·m, 1 000 000 de pas (10 s).
+
+| Grandeur à t = 10 s | Carte | Calcul sur PC (FPGA au bit près + modèle) |
+|---|---:|---:|
+| i_a | 16,6665 A | 16,6667 A |
+| ω_m | 166,1067 rad/s | 166,1067 rad/s |
+| ω_L | 166,1067 rad/s | 166,1067 rad/s |
+| e | 49,8320 V | 49,8320 V |
+
+| Indicateur | Résultat |
+|---|---:|
+| Pas complet (lecture `IA`, modèle, écriture `E`, mémoire partagée) | 1,90 µs en moyenne, 3,19 µs au maximum |
+| Retard entre l'interruption et le début du calcul | 0,45 µs au maximum |
+| Tops manqués, sauts de `NUM_PAS`, dépassements du pas | 0, 0, 0 |
+
+En régime établi, Te = T_L (i_a = 5 / 0,3 = 16,67 A). La mémoire partagée, relue par le JTAG à la fin de l'essai, contient les mêmes valeurs. Ce montage vérifie aussi sur la carte l'effet de e sur le modèle du FPGA : sans e, le courant ne se stabiliserait pas.
+
+## Résultats du test autonome (sans FPGA, ancien modèle)
+
+Test indépendant de 30 secondes sur la ZUBoard, avant l'intégration (programme `helloworld.c`, retiré de `src/`, disponible dans le repère `v1.0-blocs-independants`).
 
 | Indicateur | Résultat |
 |---|---:|
@@ -66,13 +122,12 @@ Les valeurs finales obtenues sur le Cortex-A53 sont conformes à celles du modè
 
 ## Travail restant
 
-- Communication AXI-Lite avec le FPGA.
-- Communication par mémoire partagée.
-- Synchronisation par interruption `top_10us`.
-- Confirmation des hypothèses mécaniques.
-- Validation numérique et temporelle du système intégré.
+- Essai de la boucle complète avec le R5 cœur 0 (mode `MODE_EQUIPE`).
+- Confirmation par l'enseignant de la position du frottement.
+- `matlab/Test_modele_mecanique.m` : sa valeur théorique de régime, (Te − T_L) / B, correspond à l'ancien modèle et est à revoir ; la comparaison avec `lsim` reste valable.
+- Validation contre le Simulink : i_a(t) et ω_L(t) pour un échelon de consigne et un échelon de couple résistif.
 
-Le maximum temporel mesuré constitue un résultat expérimental et non un WCET garanti. Les tests actuels utilisent des entrées imposées et une synchronisation locale.
+Le maximum temporel mesuré constitue un résultat expérimental et non un WCET garanti.
 
 ## Responsable
 
