@@ -28,6 +28,10 @@ FORMAT_CONSIGNES = "<ff"      # 8 octets, little-endian
 TAILLE_DONNEES = struct.calcsize(FORMAT_DONNEES)
 PAS_S = 10e-6                 # un pas de synchronisation = 10 us
 DECIMATION = 100              # la carte envoie 1 pas sur 100, soit 1 échantillon par ms
+# Bornes des consignes acceptées par la carte (ps_r5_comm/r5_comm/src/config_r5_comm.h).
+# Une trame hors bornes y est ignorée sans réponse : l'interface la refuse donc avant l'envoi.
+OMEGA_L_MAX_RAD_S = 200.0     # R5 cœur 0 : OMEGA_MAX
+COUPLE_MAX_N_M = 50.0         # A53 : TL_MAX_N_M
 
 
 @dataclass
