@@ -15,8 +15,14 @@
  * Tant que le correctif de la puce Ethernet (KSZ9131) n'est pas fait, garder 0.
  * -------------------------------------------------------------------------------------*/
 #ifndef LIAISON_UDP
-#define LIAISON_UDP              0
+#define LIAISON_UDP              1
 #endif
+
+/* Délais RGMII internes de la puce Ethernet KSZ9131 (voir xemacpsif_physpeed.c) :
+ *   0 = valeurs de mise sous tension (mesurées le 2026-12-19 : RXC_DLL 0x06D1 = délai actif,
+ *       TXC_DLL 0x16D1 = délai contourné) ; 1 = délais RX et TX actifs ; 2 = aucun délai.
+ * Le contrôleur GEM du Zynq UltraScale+ n'ajoute pas de délai : 1 est le réglage attendu. */
+#define GEI1093_KSZ_DELAIS       1
 
 /* ----- Acquisition (docs/interfaces.md : tâche de 1 ms, décimation 100) ----- */
 #define PERIODE_ACQUISITION_MS   1U       /* 1 ms = 100 pas de 10 us                        */

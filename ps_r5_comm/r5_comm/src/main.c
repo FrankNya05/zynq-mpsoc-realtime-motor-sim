@@ -101,7 +101,7 @@ static void tache_acquisition(void *p)
         s_acq.activations++;
 
         echantillon_t e;
-        int essais = memp_lire_echantillon(&e);
+        int essais = partage_lire_echantillon(&e);
         if (essais == 0) {
             s_acq.incoherents++;
         } else {
@@ -156,11 +156,12 @@ static void afficher_bilan(u32 secondes)
     xil_printf("  consignes : %d acceptees, %d hors bornes, %d trames rejetees, compteur %d,"
                " derniere w* %d mrad/s T_L %d mN.m\r\n",
                (int)s_rx.acceptees, (int)s_rx.hors_bornes, (int)liaison_trames_rejetees(),
-               (int)memp_lire_compteur_consignes(), (int)(s_rx.omega_L * 1000.0f),
+               (int)partage_lire_compteur_consignes(), (int)(s_rx.omega_L * 1000.0f),
                (int)(s_rx.couple * 1000.0f));
     xil_printf("  dernier : num_pas %d, i_a %d mA, w_m %d mrad/s, w_L %d mrad/s, rapport %d\r\n",
                (int)d.num_pas, (int)(d.i_a_A * 1000.0f), (int)(d.omega_m_rad_s * 1000.0f),
-               (int)(d.omega_L_rad_s * 1000.0f), (int)memp_lire_rapport());
+               (int)(d.omega_L_rad_s * 1000.0f), (int)partage_lire_rapport());
+    liaison_diagnostic();
 }
 
 /* ===================================================================== Tâche d'envoi */
@@ -201,7 +202,7 @@ static void tache_reception(void *p)
         }
         /* Ces tests rejettent aussi NaN (toute comparaison avec NaN est fausse) et l'infini */
         if (w >= 0.0f && w <= OMEGA_L_MAX_RAD_S && tl >= 0.0f && tl <= COUPLE_MAX_N_M) {
-            memp_ecrire_consignes(w, tl);
+            partage_ecrire_consignes(w, tl);
             s_rx.omega_L = w;
             s_rx.couple  = tl;
             s_rx.acceptees++;
@@ -235,7 +236,7 @@ int main(void)
                (unsigned)MEM_PARTAGEE_BASE, (int)PERIODE_ACQUISITION_MS, (int)TAMPON_TAILLE,
                liaison_nom());
 
-    if (memp_init() != 0) {
+    if (partage_init() != 0) {
         xil_printf("ERREUR : region MPU de la memoire partagee non creee\r\n");
     }
     tampon_init();

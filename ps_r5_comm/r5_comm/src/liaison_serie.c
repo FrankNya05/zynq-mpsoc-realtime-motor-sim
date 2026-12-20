@@ -52,6 +52,7 @@ static u8 calcul_xor(const u8 *d, u32 n)
 
 const char *liaison_nom(void)            { return "SERIE"; }
 unsigned    liaison_trames_rejetees(void) { return s_rejets; }
+void        liaison_diagnostic(void)      { }
 
 int liaison_init(void)
 {
