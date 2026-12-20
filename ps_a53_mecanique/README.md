@@ -67,6 +67,8 @@ Aucun affichage pendant la boucle. Le temps de calcul, le retard après l'interr
 | TEST (par défaut) | écrit par l'A53 : 125 (50 %) | 10 s, puis bilan sur la console série |
 | `MODE_EQUIPE` | écrit par le R5 cœur 0 | sans fin, sans affichage |
 
+En `MODE_EQUIPE`, le démarrage est synchronisé sur le R5 : tant que `RAPPORT` (relu) vaut 0, `Mechanical_Step` n'est pas appelé (mécanique au repos, e = 0), mais `num_pas` et `i_a` sont publiés normalement. Dès que `RAPPORT` est non nul (premier calcul du R5), le modèle est réinitialisé au repos avec le i_a et le TL du moment, puis tourne ; `RAPPORT` n'est plus relu. Sans cela, la charge de 5 N·m faisait tourner l'arbre en sens inverse (ω_L ≈ −6 rad/s) pendant les ~80 ms qui précèdent la première commande.
+
 `src/lscript.ld` : DDR de l'A53 de `0x0000_0000` à `0x06FF_FFFF` (base `0x00000000`, taille `0x07000000`), selon la répartition de la DDR de `docs/interfaces.md` : mémoire partagée à `0x0700_0000`, R5 cœur 0 à `0x0800_0000`, R5 cœur 1 à `0x0C00_0000`.
 
 Lancement dans Vitis 2022.2 : plateforme créée à partir de `vivado/carte_axi_buck.xsa`, domaine *standalone* sur `psu_cortexa53_0`, compilation -O2. Configuration de lancement : *Reset entire system*, *Program FPGA*, *Run psu_init* et *PL Powerup* cochés, *Use FSBL flow* décoché (aucun FSBL dans la plateforme).
