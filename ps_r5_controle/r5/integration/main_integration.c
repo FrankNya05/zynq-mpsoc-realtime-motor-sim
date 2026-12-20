@@ -28,8 +28,8 @@
 #include "es_systeme.h"
 
 /* ---------- Réglages ---------- */
-#define CONSIGNE_MEMOIRE  0          /* 0 : scénario programmé ; 1 : consigne du R5 cœur 1      */
-#define JOURNAL_UART      1          /* 1 : journal envoyé par l'UART ; 0 : aucun affichage
+#define CONSIGNE_MEMOIRE  1          /* 0 : scénario programmé ; 1 : consigne du R5 cœur 1      */
+#define JOURNAL_UART      0          /* 1 : journal envoyé par l'UART ; 0 : aucun affichage
                                         (obligatoire quand le R5 cœur 1 utilise la liaison série) */
 #define AVEC_A53          1          /* 0 : essai R5 + FPGA sans l'A53 (vitesses forcées à 0,
                                         la mémoire partagée n'étant alors pas initialisée)       */
