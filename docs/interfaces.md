@@ -88,6 +88,19 @@ moitiés appartiennent alors au même état. Mesuré sur la carte (A53, `fpga/te
 
 Cette zone doit être exclue des régions mémoire de chaque application (`lscript.ld`) pour qu'aucun programme n'y place ses variables.
 
+### Répartition de la DDR entre les applications
+
+Les quatre zones ne se chevauchent pas : chaque application règle sa région DDR dans son `lscript.ld`
+(région `psu_ddr_0_MEM_0` pour l'A53, `psu_r5_ddr_0_MEM_0` pour les R5). Les mémoires TCM des R5 restent propres à
+chaque cœur (mode séparé).
+
+| Zone | Adresses | Taille | Région `lscript.ld` (*Base Address* / *Size*) |
+|---|---|---|---|
+| A53 (`ps_a53_mecanique`) | `0x0000_0000` – `0x06FF_FFFF` | 112 Mo | `0x00000000` / `0x07000000` |
+| Mémoire partagée | `0x0700_0000` – `0x07FF_FFFF` (64 Ko utilisés) | 16 Mo réservés | aucune application |
+| R5 cœur 0 (`ps_r5_controle`) | `0x0800_0000` – `0x0BFF_FFFF` | 64 Mo | `0x08000000` / `0x04000000` |
+| R5 cœur 1 (`ps_r5_comm`) | `0x0C00_0000` – `0x0FFF_FFFF` | 64 Mo | `0x0C000000` / `0x04000000` |
+
 Structure `memoire_partagee_t` (décalages en octets, valeurs sur 32 bits, *little-endian*) :
 
 | Décalage | Champ | Type | Écrit par | Lu par |
