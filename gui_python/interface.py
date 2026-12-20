@@ -24,6 +24,10 @@ from communication import DECIMATION, PAS_S, LiaisonCarte
 PERIODE_RAFRAICHISSEMENT_MS = 50          # 20 images/s : fluide sans charger le PC
 DUREE_MEMOIRE_S = 10.0                    # historique conservé pour l'affichage
 POINTS_PAR_S = 1.0 / (PAS_S * DECIMATION)  # 1 000 échantillons/s
+# Étendue minimale des axes verticaux : sans elle, en régime établi, l'échelle automatique
+# s'étire sur des écarts de 1e-5 rad/s et le moindre bruit remplit tout le graphique.
+ETENDUE_MIN_I_A = 2.0        # [A]
+ETENDUE_MIN_VITESSE = 5.0    # [rad/s] (convertie si l'affichage est en tr/min)
 COUPLE_DEFAUT_N_m = 5.0                   # valeur par défaut de l'énoncé
 CONSIGNE_DEFAUT_RAD_S = 100.0
 RAD_S_VERS_TR_MIN = 60.0 / (2.0 * math.pi)
@@ -139,6 +143,7 @@ class Interface:
         (self.ligne_i,) = self.ax_i.plot([], [], color="#c0392b", lw=1.2, label="i_a")
         self.ax_i.set_ylabel("Courant d'induit i_a [A]")
         self.ax_i.grid(True, alpha=0.3)
+        self.ax_i.ticklabel_format(axis="y", useOffset=False)
 
         (self.ligne_wm,) = self.ax_w.plot([], [], color="#2471a3", lw=1.0, label="ω_m (rotor)")
         (self.ligne_wL,) = self.ax_w.plot([], [], color="#1e8449", lw=1.4, label="ω_L (charge)")
@@ -146,6 +151,7 @@ class Interface:
                                             label="consigne ω_L*")
         self.ax_w.set_xlabel("Temps de simulation [s]")
         self.ax_w.grid(True, alpha=0.3)
+        self.ax_w.ticklabel_format(axis="y", useOffset=False)
         self.ax_w.legend(loc="upper left", fontsize=9)
         self._etiqueter_axe_vitesse()
 
@@ -255,9 +261,16 @@ class Interface:
             self.ligne_cons.set_data([t_fin - fenetre_s, t_fin], [c, c])
 
         self.ax_i.set_xlim(t_fin - fenetre_s, t_fin)
-        for ax in (self.ax_i, self.ax_w):
+        for ax, etendue_min in ((self.ax_i, ETENDUE_MIN_I_A),
+                                (self.ax_w, ETENDUE_MIN_VITESSE * k)):
+            # set_ylim() ci-dessous coupe l'échelle automatique de l'axe : la remettre à chaque fois
+            ax.set_autoscaley_on(True)
             ax.relim()
             ax.autoscale_view(scalex=False, scaley=True)
+            bas, haut = ax.get_ylim()
+            if haut - bas < etendue_min:
+                milieu = 0.5 * (bas + haut)
+                ax.set_ylim(milieu - 0.5 * etendue_min, milieu + 0.5 * etendue_min)
         self.canevas.draw_idle()
 
         u = self.var_unite.get()
