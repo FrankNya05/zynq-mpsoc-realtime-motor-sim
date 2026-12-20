@@ -11,8 +11,10 @@
  *   - Consigne : CONSIGNE_MEMOIRE = 0 -> scénario programmé (0 -> 100 rad/s à 0,05 s, comme Simulink) ;
  *                CONSIGNE_MEMOIRE = 1 -> consigne écrite par le R5 cœur 1 (prise en compte seulement
  *                après une première mise à jour de compteur_consignes).
- *   - Journal : les N_JOURNAL premiers pas de commande sont enregistrés, puis envoyés par l'UART.
- *     La commande continue pendant et après l'envoi (l'envoi se fait hors interruption).
+ *   - Journal : les N_JOURNAL premiers pas de commande sont enregistrés, puis envoyés par l'UART
+ *     si JOURNAL_UART = 1. La commande continue pendant et après l'envoi (hors interruption).
+ *     JOURNAL_UART = 0 : aucun affichage, l'UART0 étant alors utilisée par le R5 cœur 1 (liaison série
+ *     avec le PC). Le journal reste en mémoire (lisible au débogueur).
  */
 #include "xparameters.h"
 #include "xil_printf.h"
@@ -27,12 +29,20 @@
 
 /* ---------- Réglages ---------- */
 #define CONSIGNE_MEMOIRE  0          /* 0 : scénario programmé ; 1 : consigne du R5 cœur 1      */
+#define JOURNAL_UART      1          /* 1 : journal envoyé par l'UART ; 0 : aucun affichage
+                                        (obligatoire quand le R5 cœur 1 utilise la liaison série) */
 #define AVEC_A53          1          /* 0 : essai R5 + FPGA sans l'A53 (vitesses forcées à 0,
                                         la mémoire partagée n'étant alors pas initialisée)       */
 #define N_JOURNAL         50000U     /* pas de commande enregistrés : 50 000 x 50 µs = 2,5 s        */
 #define T_ECHELON_S       0.05f      /* scénario : instant de l'échelon de consigne                 */
 #define OMEGA_ECHELON     100.0f     /* scénario : consigne après l'échelon [rad/s]                 */
 #define OMEGA_MAX         200.0f     /* consigne du PC bornée entre 0 et cette valeur [rad/s]       */
+
+#if JOURNAL_UART
+#define AFFICHER(...)  xil_printf(__VA_ARGS__)
+#else
+#define AFFICHER(...)  do { } while (0)
+#endif
 
 #define GIC_DEVICE_ID     XPAR_SCUGIC_0_DEVICE_ID
 #define IRQ_TOP_MLI       XPS_FPGA1_INT_ID      /* 122 : pl_ps_irq0[1], top_mli (50 µs) */
@@ -145,6 +155,7 @@ static int interruptions_init(void)
 }
 
 /* ---------- Envoi du journal ---------- */
+#if JOURNAL_UART
 static void envoyer_journal(void)
 {
     u32 dmax = 0U, pmin = 0xFFFFFFFFU, pmax = 0U;
@@ -176,15 +187,16 @@ static void envoyer_journal(void)
     }
     xil_printf("FIN_DONNEES\r\n");
 }
+#endif
 
 int main(void)
 {
     Xil_ICacheEnable();
     Xil_DCacheEnable();
-    xil_printf("\r\nR5 coeur 0 : commande en cascade, systeme integre (top_mli, IRQ %d)\r\n", IRQ_TOP_MLI);
+    AFFICHER("\r\nR5 coeur 0 : commande en cascade, systeme integre (top_mli, IRQ %d)\r\n", IRQ_TOP_MLI);
 
     if (es_init() != XST_SUCCESS) {
-        xil_printf("Erreur : region MPU de la memoire partagee\r\n");
+        AFFICHER("Erreur : region MPU de la memoire partagee\r\n");
         return -1;
     }
     controle_init(&ctrl);
@@ -194,21 +206,23 @@ int main(void)
 
 #if AVEC_A53
     /* Attendre que l'A53 publie ses premières vitesses : avant, la mémoire partagée n'est pas initialisée */
-    xil_printf("Attente de l'A53 (num_pas en memoire partagee)...\r\n");
+    AFFICHER("Attente de l'A53 (num_pas en memoire partagee)...\r\n");
     while (es_lire_num_pas_a53() == 0U) {
     }
-    xil_printf("A53 actif : demarrage de la commande\r\n");
+    AFFICHER("A53 actif : demarrage de la commande\r\n");
 #endif
 
     if (interruptions_init() != XST_SUCCESS) {
-        xil_printf("Erreur d'initialisation des interruptions\r\n");
+        AFFICHER("Erreur d'initialisation des interruptions\r\n");
         return -1;
     }
 
     /* Attente du remplissage du journal (2,5 s si top_mli arrive bien) */
+#if JOURNAL_UART
     while (n_pas_commande < N_JOURNAL) {
     }
     envoyer_journal();
+#endif
 
     while (1) {
         /* la commande continue sous interruption */
