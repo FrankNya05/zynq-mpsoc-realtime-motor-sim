@@ -55,6 +55,6 @@ Les échanges entre modules sont documentés dans [`docs/interfaces.md`](docs/in
 
 - Nya Yatat Frank Armand
 - Ngomen Ulruch Marcial
-- Dao Alliya
+- Dao Alliya Nadatt
 - Agossou Fulbert
 - Sylla Khady
