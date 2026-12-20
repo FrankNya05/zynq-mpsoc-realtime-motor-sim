@@ -14,6 +14,11 @@
  *   (defaut)     TEST : l'A53 ecrit lui-meme RAPPORT = 125 (50 %), tourne 10 s,
  *                puis affiche les valeurs et le bilan de temps sur la console serie.
  *   MODE_EQUIPE  le rapport est ecrit par le R5 coeur 0 ; boucle sans fin, sans affichage.
+ *                Demarrage synchronise sur le R5 : tant que RAPPORT (relu) vaut 0, la
+ *                mecanique reste au repos (Mechanical_Step n'est pas appele, e = 0) ;
+ *                num_pas et i_a sont publies normalement. Des la premiere valeur non
+ *                nulle (premier calcul du R5), le modele est reinitialise au repos avec
+ *                le i_a et le TL du moment, puis tourne ; RAPPORT n'est plus relu.
  *
  * Aucun affichage dans la boucle temps reel.
  */
@@ -197,6 +202,7 @@ int main(void)
     /* 4. Boucle temps reel */
     uint32_t vus = g_nb_tops;
 #ifdef MODE_EQUIPE
+    int mecanique_demarree = 0;
     for (;;)
 #else
     for (uint32_t k = 0; k < NB_PAS_TEST; k++)
@@ -229,7 +235,17 @@ int main(void)
         }
 
         /* Modele mecanique */
+#ifdef MODE_EQUIPE
+        if (!mecanique_demarree && LIRE(R_RAPPORT) != 0U) {
+            Mechanical_Init(ia, TL);          /* repos, avec les entrees du moment */
+            mecanique_demarree = 1;
+        }
+        if (mecanique_demarree) {
+            Mechanical_Step(ia, TL, &s);
+        }
+#else
         Mechanical_Step(ia, TL, &s);
+#endif
 
         /* f.c.e.m. vers le FPGA : BAS puis HAUT (HAUT valide la valeur) */
         double_vers_q16_32(s.e, &e_bas, &e_haut);
