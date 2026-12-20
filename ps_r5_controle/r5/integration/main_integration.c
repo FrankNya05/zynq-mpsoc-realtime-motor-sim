@@ -27,7 +27,7 @@
 
 /* ---------- Réglages ---------- */
 #define CONSIGNE_MEMOIRE  0          /* 0 : scénario programmé ; 1 : consigne du R5 cœur 1      */
-#define AVEC_A53          0          /* 0 : essai R5 + FPGA sans l'A53 (vitesses forcées à 0,
+#define AVEC_A53          1          /* 0 : essai R5 + FPGA sans l'A53 (vitesses forcées à 0,
                                         la mémoire partagée n'étant alors pas initialisée)       */
 #define N_JOURNAL         50000U     /* pas de commande enregistrés : 50 000 x 50 µs = 2,5 s        */
 #define T_ECHELON_S       0.05f      /* scénario : instant de l'échelon de consigne                 */
@@ -191,6 +191,14 @@ int main(void)
     compteur_cycles_init();
     compteur_consignes_init = es_lire_compteur_consignes();
     es_ecrire_rapport(controle_rapport_registre(V_ARRET / VDC));   /* rapport de départ */
+
+#if AVEC_A53
+    /* Attendre que l'A53 publie ses premières vitesses : avant, la mémoire partagée n'est pas initialisée */
+    xil_printf("Attente de l'A53 (num_pas en memoire partagee)...\r\n");
+    while (es_lire_num_pas_a53() == 0U) {
+    }
+    xil_printf("A53 actif : demarrage de la commande\r\n");
+#endif
 
     if (interruptions_init() != XST_SUCCESS) {
         xil_printf("Erreur d'initialisation des interruptions\r\n");

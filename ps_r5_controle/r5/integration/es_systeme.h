@@ -45,6 +45,7 @@ void  es_ecrire_rapport(u8 rapport);
 
 /* Mémoire partagée */
 void  es_lire_vitesses(float *omega_m, float *omega_L);   /* lecture cohérente (même num_pas) */
+u32   es_lire_num_pas_a53(void);    /* num_pas publié par l'A53 (0 tant qu'il n'a pas fait de pas) */
 u32   es_lire_compteur_consignes(void);
 float es_lire_consigne(void);
 

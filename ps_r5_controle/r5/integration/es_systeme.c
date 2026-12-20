@@ -49,5 +49,6 @@ void es_lire_vitesses(float *omega_m, float *omega_L)
     }
 }
 
+u32   es_lire_num_pas_a53(void)        { return MEM->num_pas; }
 u32   es_lire_compteur_consignes(void) { return MEM->compteur_consignes; }
 float es_lire_consigne(void)           { return MEM->consigne_omega_L_rad_s; }
