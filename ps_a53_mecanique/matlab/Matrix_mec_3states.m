@@ -8,7 +8,8 @@ close all;
 Jm = 0.014;     % Inertie du rotor (kg.m^2)
 Jl = 0.05;      % Inertie de la charge (kg.m^2)
 ks = 0.3;       % Raideur de l'arbre (N.m/rad)
-B = 0.25;       % Frottement de la charge (valeur provisoire)
+Bml = 0.25;     % Amortissement de l'arbre (N.m.s/rad), comme Matrix_mec.m et le Simulink
+B = Bml;        % nom conserve pour la sauvegarde MEC_3states.mat
 kt = 0.3;       % Constante de couple du moteur (N.m/A)
 TL = 5;         % Couple résistif de base (N.m)
 
@@ -26,9 +27,12 @@ Ts = 10e-6;     % Pas de calcul mécanique de 10 us
 % u(2) = TL : couple résistif de la charge (N.m)
 
 % Matrice d'état du système continu
-Am = [0     0       -ks/Jm;
-      0    -B/Jl     ks/Jl;
-      1    -1        0];
+% Frottement dans l'arbre : Bml*(wm - wL) freine le rotor et entraine la charge
+% (equations de Matrix_mec.m et du Simulink fourni ; la figure 3 de l'enonce
+% montre B*wL vers le bati, ecart signale au professeur).
+Am = [-Bml/Jm   Bml/Jm   -ks/Jm;
+       Bml/Jl  -Bml/Jl    ks/Jl;
+       1       -1         0];
 
 % Matrice des entrées
 Bm = [1/Jm      0;
