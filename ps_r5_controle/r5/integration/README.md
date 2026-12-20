@@ -19,3 +19,12 @@ Réglages en tête de `main_integration.c` :
 Projet Vitis : nouvelle application sur le domaine R5 cœur 0 de la plateforme créée à partir du XSA final, avec
 des liens vers `../../src/` (contrôleur) et vers les fichiers de ce dossier. Zone de DDR propre au R5 cœur 0 dans
 `lscript.ld`, sans chevaucher la mémoire partagée (0x0700_0000) ni les autres cœurs.
+
+## Essais réalisés (`essais/`)
+
+| N° | Essai | Résultat |
+|---|---|---|
+| 1 | R5 + FPGA, sans A53 (rotor bloqué) | 0 pas manqué ; i_a tenu à 50,00 A sans oscillation |
+| 2 | FPGA + A53 + R5, ancien modèle mécanique (frottement vers le bâti) | échanges validés ; oscillation rotor/charge (arbre non amorti) |
+| 3 | FPGA + A53 + R5, nouveau modèle, démarrage non synchronisé | ω_L atteint 100 rad/s ; ω_L ≈ −4,4 rad/s au démarrage de la commande |
+| 4 | FPGA + A53 + R5, démarrage synchronisé (A53 attend RAPPORT ≠ 0) | validation contre Simulink : même régime, montée ≈ 9 % plus rapide (i_a 51-54 A contre 50,5 A, cause à identifier) |

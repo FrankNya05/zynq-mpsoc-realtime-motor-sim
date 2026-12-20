@@ -3,8 +3,10 @@
 Utilisation : python analyse_integration.py capture_uart_integration.txt [journal_controleur.csv]
   - lit le dernier essai du fichier (entre DEBUT_DONNEES et FIN_DONNEES)
   - si le journal Simulink est donné (ps_r5_controle/test_pc/journal_controleur.csv), le superpose
-  - crée integration_r5.png et affiche les statistiques
+  - crée la figure à côté de la capture, avec le même nom : capture_uart_XXX.txt -> figure_XXX.png
+    (chaque essai garde sa figure ; rien n'est écrasé)
 """
+import os
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
@@ -58,4 +60,9 @@ for a in ax:
     a.legend(loc="lower right")
 fig.suptitle("Système intégré : FPGA (buck) + A53 (mécanique) + R5 (commande)")
 fig.tight_layout()
-fig.savefig("integration_r5.png", dpi=150)
+nom = os.path.splitext(os.path.basename(sys.argv[1]))[0]
+if nom.startswith("capture_uart_"):
+    nom = nom[len("capture_uart_"):]
+sortie = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "figure_" + nom + ".png")
+fig.savefig(sortie, dpi=150)
+print("figure : " + sortie)
