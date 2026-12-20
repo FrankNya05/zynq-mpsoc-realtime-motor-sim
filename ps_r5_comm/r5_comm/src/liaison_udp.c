@@ -29,6 +29,8 @@
 #include "lwip/inet.h"
 #include "netif/xadapter.h"
 #include "platform_config.h"        /* PLATFORM_EMAC_BASEADDR = GEM2 (0xFF0D0000) */
+#include "xil_io.h"
+#include "xemacps_hw.h"
 #include "liaison_pc.h"
 
 #define PILE_RESEAU 1024
@@ -41,6 +43,33 @@ static volatile unsigned  s_rejets;
 
 const char *liaison_nom(void)             { return "UDP"; }
 unsigned    liaison_trames_rejetees(void) { return s_rejets; }
+
+/* Compteurs statistiques du GEM2 : remis à zéro à chaque lecture, donc valeurs depuis le
+ * bilan précédent. Ils disent de quel côté le lien Ethernet est coupé :
+ *   émises > 0 et reçues = 0, erreurs = 0  -> rien n'arrive au GEM (PC, câble, PHY, broches)
+ *   reçues = 0 mais erreurs FCS / symbole > 0 -> les trames arrivent abîmées (délais RGMII)
+ *   reçues > 0                              -> le lien matériel marche dans les deux sens */
+void liaison_diagnostic(void)
+{
+    UINTPTR b = PLATFORM_EMAC_BASEADDR;
+    u32 tx   = Xil_In32(b + XEMACPS_TXCNT_OFFSET);
+    u32 rx   = Xil_In32(b + XEMACPS_RXCNT_OFFSET);
+    u32 fcs  = Xil_In32(b + XEMACPS_RXFCSCNT_OFFSET);
+    u32 lng  = Xil_In32(b + XEMACPS_RXLENGTHCNT_OFFSET);
+    u32 sym  = Xil_In32(b + XEMACPS_RXSYMBCNT_OFFSET);
+    u32 aln  = Xil_In32(b + XEMACPS_RXALIGNCNT_OFFSET);
+    u32 res  = Xil_In32(b + XEMACPS_RXRESERRCNT_OFFSET);
+    u32 ovr  = Xil_In32(b + XEMACPS_RXORCNT_OFFSET);
+    u32 cfg  = Xil_In32(b + XEMACPS_NWCFG_OFFSET);
+    const char *vit = (cfg & XEMACPS_NWCFG_1000_MASK) ? "1000" :
+                      (cfg & XEMACPS_NWCFG_100_MASK)  ? "100"  : "10";
+
+    xil_printf("  GEM2 (depuis le bilan precedent) : %d trames emises, %d recues, vitesse %s Mbit/s\r\n",
+               (int)tx, (int)rx, vit);
+    xil_printf("  GEM2 erreurs de reception : FCS %d, symbole %d, alignement %d, longueur %d,"
+               " ressources %d, debordement %d\r\n",
+               (int)fcs, (int)sym, (int)aln, (int)lng, (int)res, (int)ovr);
+}
 
 int liaison_init(void)
 {

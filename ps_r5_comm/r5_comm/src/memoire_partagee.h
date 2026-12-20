@@ -7,6 +7,8 @@
  *   - main_integration.c (A53, Fulbert, branche a53/integration-fpga)
  *
  * Règle : un seul écrivain par champ. Le R5 cœur 1 écrit uniquement les 3 derniers champs.
+ *
+ * Préfixe partage_ (et non memp_) : lwIP définit déjà memp_init() pour ses réserves de mémoire.
  */
 #ifndef MEMOIRE_PARTAGEE_H
 #define MEMOIRE_PARTAGEE_H
@@ -40,19 +42,19 @@ _Static_assert(sizeof(memoire_partagee_t)                           == 0x20U, "t
 
 /* Rend la zone non cacheable pour ce cœur. À appeler une fois, avant le démarrage des tâches.
  * Retourne 0 si c'est fait. */
-int  memp_init(void);
+int  partage_init(void);
 
 /* Lit un échantillon cohérent (num_pas, i_a, omega_m, omega_L) écrit par l'A53.
  * Retourne le nombre de lectures faites (1 à 3), ou 0 si les 3 essais ont été incohérents. */
-int  memp_lire_echantillon(echantillon_t *e);
+int  partage_lire_echantillon(echantillon_t *e);
 
 /* Rapport cyclique recopié par le R5 cœur 0 (pour information). */
-u32  memp_lire_rapport(void);
+u32  partage_lire_rapport(void);
 
 /* Publie une nouvelle consigne : les deux valeurs d'abord, puis compteur_consignes + 1. */
-void memp_ecrire_consignes(float omega_L_rad_s, float couple_N_m);
+void partage_ecrire_consignes(float omega_L_rad_s, float couple_N_m);
 
 /* Valeur courante du compteur (pour le bilan). */
-u32  memp_lire_compteur_consignes(void);
+u32  partage_lire_compteur_consignes(void);
 
 #endif

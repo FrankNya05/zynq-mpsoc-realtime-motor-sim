@@ -30,4 +30,7 @@ int liaison_recevoir(float *omega_L_rad_s, float *couple_N_m);
 /* Nombre de trames reçues abîmées ou de mauvaise taille (pour le bilan). */
 unsigned liaison_trames_rejetees(void);
 
+/* Lignes de diagnostic ajoutées au bilan (UDP : compteurs du contrôleur Ethernet GEM2). */
+void liaison_diagnostic(void);
+
 #endif
