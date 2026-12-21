@@ -11,10 +11,12 @@
  *   - Consigne : CONSIGNE_MEMOIRE = 0 -> scénario programmé (0 -> 100 rad/s à 0,05 s, comme Simulink) ;
  *                CONSIGNE_MEMOIRE = 1 -> consigne écrite par le R5 cœur 1 (prise en compte seulement
  *                après une première mise à jour de compteur_consignes).
- *   - Journal : les N_JOURNAL premiers pas de commande sont enregistrés, puis envoyés par l'UART
- *     si JOURNAL_UART = 1. La commande continue pendant et après l'envoi (hors interruption).
- *     JOURNAL_UART = 0 : aucun affichage, l'UART0 étant alors utilisée par le R5 cœur 1 (liaison série
- *     avec le PC). Le journal reste en mémoire (lisible au débogueur).
+ *   - Affichage sur l'UART0 (AFFICHAGE_UART) :
+ *       0 : aucun affichage. Obligatoire en liaison série : l'UART0 porte alors les trames du R5 cœur 1.
+ *       1 : bilan toutes les 10 s (pas manqués, durée du calcul, période), pour montrer en direct que la
+ *           commande tient son pas de 50 µs. Possible en liaison Ethernet, l'UART0 étant libre.
+ *       2 : journal des N_JOURNAL premiers pas (2,5 s), envoyé une fois rempli (essais 1 à 4).
+ *     L'affichage se fait hors interruption : la commande continue pendant l'envoi.
  */
 #include "xparameters.h"
 #include "xil_printf.h"
@@ -29,8 +31,8 @@
 
 /* ---------- Réglages ---------- */
 #define CONSIGNE_MEMOIRE  1          /* 0 : scénario programmé ; 1 : consigne du R5 cœur 1      */
-#define JOURNAL_UART      0          /* 1 : journal envoyé par l'UART ; 0 : aucun affichage
-                                        (obligatoire quand le R5 cœur 1 utilise la liaison série) */
+#define AFFICHAGE_UART    1          /* 0 : rien (obligatoire en liaison série) ; 1 : bilan toutes
+                                        les 10 s (liaison Ethernet) ; 2 : journal des 2,5 premières s */
 #define AVEC_A53          1          /* 0 : essai R5 + FPGA sans l'A53 (vitesses forcées à 0,
                                         la mémoire partagée n'étant alors pas initialisée)       */
 #define N_JOURNAL         50000U     /* pas de commande enregistrés : 50 000 x 50 µs = 2,5 s        */
@@ -38,7 +40,9 @@
 #define OMEGA_ECHELON     100.0f     /* scénario : consigne après l'échelon [rad/s]                 */
 #define OMEGA_MAX         200.0f     /* consigne du PC bornée entre 0 et cette valeur [rad/s]       */
 
-#if JOURNAL_UART
+#define PAS_BILAN         200000U    /* bilan tous les 200 000 pas de 50 µs = 10 s                  */
+
+#if AFFICHAGE_UART
 #define AFFICHER(...)  xil_printf(__VA_ARGS__)
 #else
 #define AFFICHER(...)  do { } while (0)
@@ -63,6 +67,21 @@ static volatile u32 n_pas_commande = 0;   /* pas de commande effectués (un tout
 static volatile u32 n_irq = 0;            /* interruptions top_mli reçues                    */
 static volatile u32 n_pas_manques = 0;    /* NUM_PAS a avancé de plus de 5 entre deux calculs */
 static u32 num_pas_prec, t_prec, compteur_consignes_init;
+
+/* Statistiques du bilan périodique : la fenêtre est remplie par l'interruption ; à la demande du
+ * programme principal (demande_bilan = 1), l'interruption la copie dans « bilan » puis la remet à zéro.
+ * Seule l'interruption écrit dans ces structures : pas d'accès concurrent. */
+typedef struct {
+    u32 n_pas;          /* pas de commande dans la fenêtre                        */
+    u32 n_manques;      /* pas manqués dans la fenêtre                            */
+    u32 duree_somme;    /* somme des durées de controle_pas() [cycles]            */
+    u32 duree_max;      /* durée max de controle_pas() [cycles]                   */
+    u32 isr_max;        /* durée max de l'interruption complète [cycles]          */
+    u32 periode_min, periode_max;   /* temps entre deux interruptions [cycles]    */
+} fenetre_t;
+static fenetre_t fenetre = { 0U, 0U, 0U, 0U, 0U, 0xFFFFFFFFU, 0U };
+static fenetre_t bilan;
+static volatile u32 demande_bilan = 0;
 
 /* ---------- Compteur de cycles ---------- */
 static void compteur_cycles_init(void)
@@ -121,6 +140,7 @@ static void isr_top_mli(void *ref)
 
     if (k > 0U && (num_pas - num_pas_prec) != 5U) {
         n_pas_manques++;
+        fenetre.n_manques++;
     }
     if (k < N_JOURNAL) {
         echantillon_t *e = &journal[k];
@@ -129,9 +149,28 @@ static void isr_top_mli(void *ref)
         e->duree_cycles   = t_fin - t_debut;
         e->periode_cycles = (k == 0U) ? 0U : (t_entree - t_prec);
     }
+    /* Statistiques du bilan */
+    u32 duree = t_fin - t_debut;
+    fenetre.n_pas++;
+    fenetre.duree_somme += duree;
+    if (duree > fenetre.duree_max) fenetre.duree_max = duree;
+    if (k > 0U) {
+        u32 periode = t_entree - t_prec;
+        if (periode < fenetre.periode_min) fenetre.periode_min = periode;
+        if (periode > fenetre.periode_max) fenetre.periode_max = periode;
+    }
+
     num_pas_prec = num_pas;
     t_prec = t_entree;
     n_pas_commande = k + 1U;
+
+    u32 duree_isr = cycles() - t_entree;
+    if (duree_isr > fenetre.isr_max) fenetre.isr_max = duree_isr;
+    if (demande_bilan) {
+        bilan = fenetre;
+        fenetre = (fenetre_t){ 0U, 0U, 0U, 0U, 0U, 0xFFFFFFFFU, 0U };
+        demande_bilan = 0U;
+    }
 }
 
 /* ---------- Initialisation des interruptions ---------- */
@@ -154,8 +193,25 @@ static int interruptions_init(void)
     return XST_SUCCESS;
 }
 
+/* ---------- Bilan périodique ---------- */
+#if AFFICHAGE_UART == 1
+static void afficher_bilan(void)
+{
+    demande_bilan = 1U;              /* l'interruption suivante copie la fenêtre (50 µs au plus) */
+    while (demande_bilan) {
+    }
+    u32 moy = (bilan.n_pas > 0U) ? bilan.duree_somme / bilan.n_pas : 0U;
+    xil_printf("\r\n[R5 coeur 0] t = %d s : %d pas de commande, %d manques (total depuis le depart : %d)\r\n",
+               n_pas_commande / 20000U, bilan.n_pas, bilan.n_manques, n_pas_manques);
+    xil_printf("  controle_pas() : moyenne %d ns, max %d ns ; interruption complete : max %d ns\r\n",
+               moy * NS_PAR_CYCLE, bilan.duree_max * NS_PAR_CYCLE, bilan.isr_max * NS_PAR_CYCLE);
+    xil_printf("  periode de commande : min %d ns, max %d ns (attendu 50000 ns)\r\n",
+               bilan.periode_min * NS_PAR_CYCLE, bilan.periode_max * NS_PAR_CYCLE);
+}
+#endif
+
 /* ---------- Envoi du journal ---------- */
-#if JOURNAL_UART
+#if AFFICHAGE_UART == 2
 static void envoyer_journal(void)
 {
     u32 dmax = 0U, pmin = 0xFFFFFFFFU, pmax = 0U;
@@ -217,14 +273,23 @@ int main(void)
         return -1;
     }
 
+#if AFFICHAGE_UART == 2
     /* Attente du remplissage du journal (2,5 s si top_mli arrive bien) */
-#if JOURNAL_UART
     while (n_pas_commande < N_JOURNAL) {
     }
     envoyer_journal();
 #endif
 
+#if AFFICHAGE_UART == 1
+    u32 prochain_bilan = PAS_BILAN;
+#endif
     while (1) {
         /* la commande continue sous interruption */
+#if AFFICHAGE_UART == 1
+        if (n_pas_commande >= prochain_bilan) {
+            prochain_bilan += PAS_BILAN;
+            afficher_bilan();
+        }
+#endif
     }
 }

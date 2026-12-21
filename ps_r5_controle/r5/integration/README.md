@@ -14,7 +14,9 @@ Réglages en tête de `main_integration.c` :
 - `AVEC_A53` : 0 = essai R5 + FPGA seuls (vitesses forcées à 0 : rotor bloqué) ; 1 = système complet.
 - `CONSIGNE_MEMOIRE` : 0 = scénario programmé (0 → 100 rad/s à 0,05 s, comme Simulink) ; 1 = consigne envoyée par
   le PC, transmise par le R5 cœur 1.
-- `JOURNAL_UART` : 1 = journal envoyé par l'UART0 à la fin de l'essai ; 0 = aucun affichage.
+- `AFFICHAGE_UART` : 0 = aucun affichage ; 1 = bilan toutes les 10 s (pas manqués, durée du calcul, période de
+  commande), pour montrer en direct que la commande tient son pas ; 2 = journal des 2,5 premières secondes
+  (essais 1 à 4).
 
 ## Liaison avec le PC : série ou Ethernet
 
@@ -23,7 +25,7 @@ L'UART0 est partagée : en liaison série, le R5 cœur 1 y envoie ses trames, et
 | Réglage | Liaison série | Ethernet (UDP) |
 |---|---|---|
 | `ps_r5_comm/r5_comm/src/config_r5_comm.h` | `LIAISON_UDP 0` | `LIAISON_UDP 1` |
-| `main_integration.c` (ce dossier) | `JOURNAL_UART 0` | `JOURNAL_UART 0` ou `1` |
+| `main_integration.c` (ce dossier) | `AFFICHAGE_UART 0` | `AFFICHAGE_UART 1` (bilan) ou `0` |
 | PC | `python ps_r5_comm/pc/pont_serie_udp.py --port COMx`, puis `python gui_python/main.py --carte 127.0.0.1` | `python gui_python/main.py` |
 
 Projet Vitis : nouvelle application sur le domaine R5 cœur 0 de la plateforme créée à partir du XSA final, avec
