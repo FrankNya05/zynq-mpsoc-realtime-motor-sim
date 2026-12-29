@@ -1,0 +1,2561 @@
+Xilinx Zynq MP First Stage Boot Loader 
+Release 2022.2   Dec 19 2026  -  19:08:46
+PMU-FW is not running, certain applications may not be supported.
+
+====================================
+A53 INTEGRATION FPGA - mode EQUIPE
+====================================
+Registres FPGA a 0x80000000 ; NUM_PAS = 316453 ; RAPPORT = 0
+Interruption 121 active (front montant). Boucle temps reel...
+
+R5 coeur 0 : commande en cascade, systeme integre (top_mli, IRQ 122)
+Attente de l'A53 (num_pas en memoire partagee)...
+A53 actif : demarrage de la commande
+
+==== r5_comm : R5 coeur 1, FreeRTOS + lwIP (GEI1093) ====
+Memoire partagee 0x07000000, acquisition 1 ms, tampon 1024, liaison UDP
+[r5_comm] liaison UDP : carte 192.168.1.10, PC 192.168.1.1, donnees :5005, consignes :5006
+[phy] Microchip ID1 = 0x0022, ID2 = 0x1642, adresse MDIO 7
+[phy] delais : RXC_DLL (2.0x4C) = 0x06D1, TXC_DLL (2.0x4D) = 0x16D1 (bit 12 = 1 : DLL contournee)
+[phy] delais RX et TX actives (mode 1)
+[phy] annonces modifiees (10/100) : autonegociation relancee
+[phy] apres 10 s : etat (reg 1) 0x7949 -> autoneg finie 0, lien 0 ; reg 0x1F 0x0300
+[phy] annonce 0x0DE1, partenaire 0x0000, 1000 : 0x0000 / 0x00FF
+[phy] vitesse non lue : 100 Mbit/s retenu (seule vitesse annoncee au-dessus de 10)
+link speed for phy address 7: 100
+unable to determine type of EMAC with baseaddress 0xFF0D0000
+
+[R5 coeur 0] t = 10 s : 200001 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 576 ns, max 5290 ns ; interruption complete : max 15142 ns
+  periode de commande : min 47886 ns, max 50210 ns (attendu 50000 ns)
+
+[r5_comm] t = 10 s, liaison UDP
+  acquisition : 10000 reveils, 10000 echantillons, 0 figes, 0 incoherents, 871 relus
+  ecart num_pas : min 99, max 101, 375 differents de 100
+  duree acquisition : max 6182 ns, moy 2482 ns ; periode : min 998 us, max 1001 us
+  tampon : niveau 17, max 17 / 1024, pertes 0
+  envoi : 10000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 1348283, i_a 16660 mA, w_m -1 mrad/s, w_L -1 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 6222 trames emises, 19 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 20 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 1104 ns ; interruption complete : max 4924 ns
+  periode de commande : min 49824 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 20 s, liaison UDP
+  acquisition : 20000 reveils, 20000 echantillons, 0 figes, 0 incoherents, 1757 relus
+  ecart num_pas : min 99, max 101, 747 differents de 100
+  duree acquisition : max 6182 ns, moy 2422 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 20000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 2348293, i_a 16665 mA, w_m -1 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 30 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 5094 ns
+  periode de commande : min 49810 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 30 s, liaison UDP
+  acquisition : 30000 reveils, 30000 echantillons, 0 figes, 0 incoherents, 2638 relus
+  ecart num_pas : min 99, max 101, 1097 differents de 100
+  duree acquisition : max 6578 ns, moy 2406 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 30000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 3348303, i_a 16655 mA, w_m -1 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 40 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4884 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 40 s, liaison UDP
+  acquisition : 40000 reveils, 40000 echantillons, 0 figes, 0 incoherents, 3524 relus
+  ecart num_pas : min 99, max 101, 1399 differents de 100
+  duree acquisition : max 7322 ns, moy 2396 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 40000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 4348313, i_a 16638 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 50 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4894 ns
+  periode de commande : min 49820 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 50 s, liaison UDP
+  acquisition : 50000 reveils, 50000 echantillons, 0 figes, 0 incoherents, 4410 relus
+  ecart num_pas : min 99, max 101, 1731 differents de 100
+  duree acquisition : max 7322 ns, moy 2388 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 50000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 5348323, i_a 16679 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 4 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 60 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4844 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 60 s, liaison UDP
+  acquisition : 60000 reveils, 60000 echantillons, 0 figes, 0 incoherents, 5270 relus
+  ecart num_pas : min 99, max 101, 2069 differents de 100
+  duree acquisition : max 7322 ns, moy 2384 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 60000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 6348333, i_a 16686 mA, w_m -3 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 70 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4854 ns
+  periode de commande : min 49824 ns, max 50184 ns (attendu 50000 ns)
+
+[r5_comm] t = 70 s, liaison UDP
+  acquisition : 70000 reveils, 70000 echantillons, 0 figes, 0 incoherents, 6126 relus
+  ecart num_pas : min 99, max 101, 2403 differents de 100
+  duree acquisition : max 7322 ns, moy 2380 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 70000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 7348343, i_a 16692 mA, w_m -1 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 80 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4964 ns
+  periode de commande : min 49840 ns, max 50128 ns (attendu 50000 ns)
+
+[r5_comm] t = 80 s, liaison UDP
+  acquisition : 80000 reveils, 80000 echantillons, 0 figes, 0 incoherents, 7008 relus
+  ecart num_pas : min 99, max 101, 2739 differents de 100
+  duree acquisition : max 7322 ns, moy 2378 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 80000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 8348353, i_a 16688 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 90 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4834 ns
+  periode de commande : min 49840 ns, max 50142 ns (attendu 50000 ns)
+
+[r5_comm] t = 90 s, liaison UDP
+  acquisition : 90000 reveils, 90000 echantillons, 0 figes, 0 incoherents, 7884 relus
+  ecart num_pas : min 99, max 101, 3053 differents de 100
+  duree acquisition : max 7322 ns, moy 2376 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 90000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 9348363, i_a 16688 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 100 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4814 ns
+  periode de commande : min 49824 ns, max 50128 ns (attendu 50000 ns)
+
+[r5_comm] t = 100 s, liaison UDP
+  acquisition : 100000 reveils, 100000 echantillons, 0 figes, 0 incoherents, 8767 relus
+  ecart num_pas : min 99, max 101, 3375 differents de 100
+  duree acquisition : max 7322 ns, moy 2374 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 100000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 10348373, i_a 16685 mA, w_m 1 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 110 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 5154 ns
+  periode de commande : min 49810 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 110 s, liaison UDP
+  acquisition : 110000 reveils, 110000 echantillons, 0 figes, 0 incoherents, 9643 relus
+  ecart num_pas : min 99, max 101, 3705 differents de 100
+  duree acquisition : max 7322 ns, moy 2374 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 110000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 11348383, i_a 16641 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 120 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4852 ns
+  periode de commande : min 49832 ns, max 50150 ns (attendu 50000 ns)
+
+[r5_comm] t = 120 s, liaison UDP
+  acquisition : 120000 reveils, 120000 echantillons, 0 figes, 0 incoherents, 10509 relus
+  ecart num_pas : min 99, max 101, 4029 differents de 100
+  duree acquisition : max 7322 ns, moy 2372 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 65 / 1024, pertes 0
+  envoi : 120000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 12348393, i_a 16671 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 130 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4894 ns
+  periode de commande : min 49832 ns, max 50128 ns (attendu 50000 ns)
+
+[r5_comm] t = 130 s, liaison UDP
+  acquisition : 130000 reveils, 130000 echantillons, 0 figes, 0 incoherents, 11392 relus
+  ecart num_pas : min 99, max 101, 4365 differents de 100
+  duree acquisition : max 7322 ns, moy 2372 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 130000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 13348403, i_a 16674 mA, w_m -1 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 140 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4884 ns
+  periode de commande : min 49810 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 140 s, liaison UDP
+  acquisition : 140000 reveils, 140000 echantillons, 0 figes, 0 incoherents, 12239 relus
+  ecart num_pas : min 99, max 101, 4691 differents de 100
+  duree acquisition : max 7322 ns, moy 2370 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 140000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 14348413, i_a 16631 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 150 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4924 ns
+  periode de commande : min 49832 ns, max 50182 ns (attendu 50000 ns)
+
+[r5_comm] t = 150 s, liaison UDP
+  acquisition : 150000 reveils, 150000 echantillons, 0 figes, 0 incoherents, 13133 relus
+  ecart num_pas : min 99, max 101, 5017 differents de 100
+  duree acquisition : max 7322 ns, moy 2370 ns ; periode : min 996 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 150000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 15348423, i_a 16649 mA, w_m -2 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 160 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4792 ns
+  periode de commande : min 49832 ns, max 50120 ns (attendu 50000 ns)
+
+[r5_comm] t = 160 s, liaison UDP
+  acquisition : 160000 reveils, 160000 echantillons, 0 figes, 0 incoherents, 14045 relus
+  ecart num_pas : min 99, max 101, 5373 differents de 100
+  duree acquisition : max 7322 ns, moy 2370 ns ; periode : min 995 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 160000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 16348433, i_a 16687 mA, w_m 2 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 170 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4834 ns
+  periode de commande : min 49818 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 170 s, liaison UDP
+  acquisition : 170000 reveils, 170000 echantillons, 0 figes, 0 incoherents, 14941 relus
+  ecart num_pas : min 99, max 101, 5699 differents de 100
+  duree acquisition : max 7322 ns, moy 2370 ns ; periode : min 995 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 170000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 17348443, i_a 16622 mA, w_m 4 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 180 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4874 ns
+  periode de commande : min 49832 ns, max 50162 ns (attendu 50000 ns)
+
+[r5_comm] t = 180 s, liaison UDP
+  acquisition : 180000 reveils, 180000 echantillons, 0 figes, 0 incoherents, 15857 relus
+  ecart num_pas : min 99, max 101, 6043 differents de 100
+  duree acquisition : max 9058 ns, moy 2370 ns ; periode : min 995 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 180000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 18348453, i_a 16625 mA, w_m -1 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 190 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4854 ns
+  periode de commande : min 49810 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 190 s, liaison UDP
+  acquisition : 190000 reveils, 190000 echantillons, 0 figes, 0 incoherents, 16736 relus
+  ecart num_pas : min 99, max 101, 6379 differents de 100
+  duree acquisition : max 9058 ns, moy 2368 ns ; periode : min 995 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 190000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 19348463, i_a 16654 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 1
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 200 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 574 ns, max 914 ns ; interruption complete : max 4924 ns
+  periode de commande : min 49832 ns, max 50132 ns (attendu 50000 ns)
+
+[r5_comm] t = 200 s, liaison UDP
+  acquisition : 200000 reveils, 200000 echantillons, 0 figes, 0 incoherents, 17617 relus
+  ecart num_pas : min 99, max 101, 6701 differents de 100
+  duree acquisition : max 9058 ns, moy 2368 ns ; periode : min 995 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 200000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 0 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858699, derniere w* 0 mrad/s T_L 0 mN.m
+  dernier : num_pas 20348473, i_a 16653 mA, w_m 0 mrad/s, w_L 0 mrad/s, rapport 0
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 210 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 588 ns, max 1088 ns ; interruption complete : max 5470 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 210 s, liaison UDP
+  acquisition : 210000 reveils, 210000 echantillons, 0 figes, 0 incoherents, 18472 relus
+  ecart num_pas : min 99, max 101, 7061 differents de 100
+  duree acquisition : max 9058 ns, moy 2368 ns ; periode : min 995 us, max 1004 us
+  tampon : niveau 17, max 66 / 1024, pertes 0
+  envoi : 210000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 21348483, i_a 16615 mA, w_m 100024 mrad/s, w_L 100056 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10001 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 220 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49832 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 220 s, liaison UDP
+  acquisition : 220000 reveils, 220000 echantillons, 0 figes, 0 incoherents, 19369 relus
+  ecart num_pas : min 99, max 101, 7397 differents de 100
+  duree acquisition : max 9058 ns, moy 2368 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 220000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 22348493, i_a 16656 mA, w_m 100017 mrad/s, w_L 100006 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 230 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5180 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 230 s, liaison UDP
+  acquisition : 230000 reveils, 230000 echantillons, 0 figes, 0 incoherents, 20248 relus
+  ecart num_pas : min 99, max 101, 7771 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 230000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 23348503, i_a 16624 mA, w_m 99984 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 240 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49824 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 240 s, liaison UDP
+  acquisition : 240000 reveils, 240000 echantillons, 0 figes, 0 incoherents, 21129 relus
+  ecart num_pas : min 99, max 101, 8129 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 240000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 24348513, i_a 16656 mA, w_m 99971 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 250 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 250 s, liaison UDP
+  acquisition : 250000 reveils, 250000 echantillons, 0 figes, 0 incoherents, 22051 relus
+  ecart num_pas : min 99, max 101, 8459 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 250000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 25348523, i_a 16708 mA, w_m 100028 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 260 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5186 ns
+  periode de commande : min 49840 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 260 s, liaison UDP
+  acquisition : 260000 reveils, 260000 echantillons, 0 figes, 0 incoherents, 22925 relus
+  ecart num_pas : min 99, max 101, 8775 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 260000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 26348533, i_a 16649 mA, w_m 100013 mrad/s, w_L 100006 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 270 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 270 s, liaison UDP
+  acquisition : 270000 reveils, 270000 echantillons, 0 figes, 0 incoherents, 23777 relus
+  ecart num_pas : min 99, max 101, 9097 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 270000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 27348543, i_a 16629 mA, w_m 99970 mrad/s, w_L 100002 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 280 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 280 s, liaison UDP
+  acquisition : 280000 reveils, 280000 echantillons, 0 figes, 0 incoherents, 24629 relus
+  ecart num_pas : min 99, max 101, 9415 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 280000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 28348553, i_a 16718 mA, w_m 99991 mrad/s, w_L 99991 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 290 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49844 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 290 s, liaison UDP
+  acquisition : 290000 reveils, 290000 echantillons, 0 figes, 0 incoherents, 25524 relus
+  ecart num_pas : min 99, max 101, 9749 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 290000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 29348563, i_a 16700 mA, w_m 100032 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 300 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5186 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 300 s, liaison UDP
+  acquisition : 300000 reveils, 300000 echantillons, 0 figes, 0 incoherents, 26384 relus
+  ecart num_pas : min 99, max 101, 10089 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 300000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 30348573, i_a 16612 mA, w_m 99982 mrad/s, w_L 100004 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 310 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5460 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 310 s, liaison UDP
+  acquisition : 310000 reveils, 310000 echantillons, 0 figes, 0 incoherents, 27252 relus
+  ecart num_pas : min 99, max 101, 10437 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 310000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 31348583, i_a 16703 mA, w_m 99986 mrad/s, w_L 99992 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 320 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 320 s, liaison UDP
+  acquisition : 320000 reveils, 320000 echantillons, 0 figes, 0 incoherents, 28115 relus
+  ecart num_pas : min 99, max 101, 10749 differents de 100
+  duree acquisition : max 9058 ns, moy 2366 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 320000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 32348593, i_a 16715 mA, w_m 100031 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 330 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 330 s, liaison UDP
+  acquisition : 330000 reveils, 330000 echantillons, 0 figes, 0 incoherents, 28987 relus
+  ecart num_pas : min 99, max 101, 11129 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 330000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 33348603, i_a 16655 mA, w_m 100008 mrad/s, w_L 100007 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 340 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 340 s, liaison UDP
+  acquisition : 340000 reveils, 340000 echantillons, 0 figes, 0 incoherents, 29852 relus
+  ecart num_pas : min 99, max 101, 11489 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 340000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 34348613, i_a 16641 mA, w_m 99967 mrad/s, w_L 99998 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 350 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49840 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 350 s, liaison UDP
+  acquisition : 350000 reveils, 350000 echantillons, 0 figes, 0 incoherents, 30720 relus
+  ecart num_pas : min 99, max 101, 11843 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 350000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 35348623, i_a 16714 mA, w_m 100014 mrad/s, w_L 99993 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 360 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49824 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 360 s, liaison UDP
+  acquisition : 360000 reveils, 360000 echantillons, 0 figes, 0 incoherents, 31587 relus
+  ecart num_pas : min 99, max 101, 12219 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 360000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 1 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858698, derniere w* 100000 mrad/s T_L 5000 mN.m
+  dernier : num_pas 36348633, i_a 16683 mA, w_m 100031 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 370 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 370 s, liaison UDP
+  acquisition : 370000 reveils, 370000 echantillons, 0 figes, 0 incoherents, 32479 relus
+  ecart num_pas : min 99, max 101, 12523 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 370000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 37348643, i_a 26667 mA, w_m 99865 mrad/s, w_L 99876 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10001 trames emises, 4 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 380 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 380 s, liaison UDP
+  acquisition : 380000 reveils, 380000 echantillons, 0 figes, 0 incoherents, 33363 relus
+  ecart num_pas : min 99, max 101, 12859 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 380000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 38348653, i_a 26611 mA, w_m 100021 mrad/s, w_L 100016 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 390 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 390 s, liaison UDP
+  acquisition : 390000 reveils, 390000 echantillons, 0 figes, 0 incoherents, 34251 relus
+  ecart num_pas : min 99, max 101, 13165 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 390000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 39348663, i_a 26724 mA, w_m 100039 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 400 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5086 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 400 s, liaison UDP
+  acquisition : 400000 reveils, 400000 echantillons, 0 figes, 0 incoherents, 35124 relus
+  ecart num_pas : min 99, max 101, 13517 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 400000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 40348673, i_a 26711 mA, w_m 99984 mrad/s, w_L 99990 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 410 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5590 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 410 s, liaison UDP
+  acquisition : 410000 reveils, 410000 echantillons, 0 figes, 0 incoherents, 36021 relus
+  ecart num_pas : min 99, max 101, 13857 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 410000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 41348683, i_a 26679 mA, w_m 99980 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 420 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 420 s, liaison UDP
+  acquisition : 420000 reveils, 420000 echantillons, 0 figes, 0 incoherents, 36895 relus
+  ecart num_pas : min 99, max 101, 14211 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 420000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 42348693, i_a 26666 mA, w_m 100020 mrad/s, w_L 100003 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 430 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5130 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 430 s, liaison UDP
+  acquisition : 430000 reveils, 430000 echantillons, 0 figes, 0 incoherents, 37753 relus
+  ecart num_pas : min 99, max 101, 14567 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 430000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 43348703, i_a 26663 mA, w_m 99992 mrad/s, w_L 99994 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 440 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5240 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 440 s, liaison UDP
+  acquisition : 440000 reveils, 440000 echantillons, 0 figes, 0 incoherents, 38625 relus
+  ecart num_pas : min 99, max 101, 14923 differents de 100
+  duree acquisition : max 9150 ns, moy 2364 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 440000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 44348713, i_a 26661 mA, w_m 100002 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 450 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 450 s, liaison UDP
+  acquisition : 450000 reveils, 450000 echantillons, 0 figes, 0 incoherents, 39472 relus
+  ecart num_pas : min 99, max 101, 15251 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 450000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 45348723, i_a 26730 mA, w_m 99999 mrad/s, w_L 99988 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 460 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5066 ns
+  periode de commande : min 49832 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 460 s, liaison UDP
+  acquisition : 460000 reveils, 460000 echantillons, 0 figes, 0 incoherents, 40326 relus
+  ecart num_pas : min 99, max 101, 15587 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 460000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 46348733, i_a 26629 mA, w_m 99983 mrad/s, w_L 100004 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 470 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 470 s, liaison UDP
+  acquisition : 470000 reveils, 470000 echantillons, 0 figes, 0 incoherents, 41212 relus
+  ecart num_pas : min 99, max 101, 15943 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 470000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 47348743, i_a 26624 mA, w_m 99973 mrad/s, w_L 99992 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 480 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49824 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 480 s, liaison UDP
+  acquisition : 480000 reveils, 480000 echantillons, 0 figes, 0 incoherents, 42092 relus
+  ecart num_pas : min 99, max 101, 16239 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 480000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 48348753, i_a 26651 mA, w_m 99991 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 490 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49832 ns, max 50146 ns (attendu 50000 ns)
+
+[r5_comm] t = 490 s, liaison UDP
+  acquisition : 490000 reveils, 490000 echantillons, 0 figes, 0 incoherents, 42961 relus
+  ecart num_pas : min 99, max 101, 16581 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 490000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 49348763, i_a 26703 mA, w_m 100017 mrad/s, w_L 99996 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 500 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 500 s, liaison UDP
+  acquisition : 500000 reveils, 500000 echantillons, 0 figes, 0 incoherents, 43824 relus
+  ecart num_pas : min 99, max 101, 16933 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 500000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 50348773, i_a 26697 mA, w_m 100020 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 510 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5470 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 510 s, liaison UDP
+  acquisition : 510000 reveils, 510000 echantillons, 0 figes, 0 incoherents, 44708 relus
+  ecart num_pas : min 99, max 101, 17267 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 989 us, max 1011 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 510000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 51348783, i_a 26707 mA, w_m 100029 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 520 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 520 s, liaison UDP
+  acquisition : 520000 reveils, 520000 echantillons, 0 figes, 0 incoherents, 45582 relus
+  ecart num_pas : min 98, max 102, 17617 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 520000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 52348793, i_a 26622 mA, w_m 99973 mrad/s, w_L 99994 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 530 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 530 s, liaison UDP
+  acquisition : 530000 reveils, 530000 echantillons, 0 figes, 0 incoherents, 46434 relus
+  ecart num_pas : min 98, max 102, 17949 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 530000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 53348803, i_a 26659 mA, w_m 99993 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 540 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5370 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 540 s, liaison UDP
+  acquisition : 540000 reveils, 540000 echantillons, 0 figes, 0 incoherents, 47308 relus
+  ecart num_pas : min 98, max 102, 18287 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 540000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 54348813, i_a 26673 mA, w_m 100003 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 550 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 550 s, liaison UDP
+  acquisition : 550000 reveils, 550000 echantillons, 0 figes, 0 incoherents, 48178 relus
+  ecart num_pas : min 98, max 102, 18607 differents de 100
+  duree acquisition : max 9150 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 550000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 55348823, i_a 26669 mA, w_m 99997 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 560 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49848 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 560 s, liaison UDP
+  acquisition : 560000 reveils, 560000 echantillons, 0 figes, 0 incoherents, 49060 relus
+  ecart num_pas : min 98, max 102, 18965 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 560000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 56348833, i_a 26664 mA, w_m 99992 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 570 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5230 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 570 s, liaison UDP
+  acquisition : 570000 reveils, 570000 echantillons, 0 figes, 0 incoherents, 49935 relus
+  ecart num_pas : min 98, max 102, 19337 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 570000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 57348843, i_a 26653 mA, w_m 100017 mrad/s, w_L 100006 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 580 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5076 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 580 s, liaison UDP
+  acquisition : 580000 reveils, 580000 echantillons, 0 figes, 0 incoherents, 50818 relus
+  ecart num_pas : min 98, max 102, 19667 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 580000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 58348853, i_a 26711 mA, w_m 100000 mrad/s, w_L 99992 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 590 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5086 ns
+  periode de commande : min 49832 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 590 s, liaison UDP
+  acquisition : 590000 reveils, 590000 echantillons, 0 figes, 0 incoherents, 51671 relus
+  ecart num_pas : min 98, max 102, 19979 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 590000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 59348863, i_a 26664 mA, w_m 99992 mrad/s, w_L 99993 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 600 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 600 s, liaison UDP
+  acquisition : 600000 reveils, 600000 echantillons, 0 figes, 0 incoherents, 52559 relus
+  ecart num_pas : min 98, max 102, 20315 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 600000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 60348873, i_a 26658 mA, w_m 99968 mrad/s, w_L 99997 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 610 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5380 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 610 s, liaison UDP
+  acquisition : 610000 reveils, 610000 echantillons, 0 figes, 0 incoherents, 53441 relus
+  ecart num_pas : min 98, max 102, 20645 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 610000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 61348883, i_a 26663 mA, w_m 99992 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 620 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 620 s, liaison UDP
+  acquisition : 620000 reveils, 620000 echantillons, 0 figes, 0 incoherents, 54337 relus
+  ecart num_pas : min 98, max 102, 20999 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 620000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 62348893, i_a 26660 mA, w_m 99997 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 630 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49824 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 630 s, liaison UDP
+  acquisition : 630000 reveils, 630000 echantillons, 0 figes, 0 incoherents, 55245 relus
+  ecart num_pas : min 98, max 102, 21315 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 630000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 63348903, i_a 26699 mA, w_m 99995 mrad/s, w_L 99996 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 640 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49824 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 640 s, liaison UDP
+  acquisition : 640000 reveils, 640000 echantillons, 0 figes, 0 incoherents, 56122 relus
+  ecart num_pas : min 98, max 102, 21657 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 640000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 64348913, i_a 26658 mA, w_m 100000 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10001 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 650 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49840 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 650 s, liaison UDP
+  acquisition : 650000 reveils, 650000 echantillons, 0 figes, 0 incoherents, 57053 relus
+  ecart num_pas : min 98, max 102, 21985 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 650000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 65348923, i_a 26663 mA, w_m 99992 mrad/s, w_L 99995 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 660 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 660 s, liaison UDP
+  acquisition : 660000 reveils, 660000 echantillons, 0 figes, 0 incoherents, 57929 relus
+  ecart num_pas : min 98, max 102, 22327 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 660000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 66348933, i_a 26659 mA, w_m 99992 mrad/s, w_L 99998 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 670 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5200 ns
+  periode de commande : min 49840 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 670 s, liaison UDP
+  acquisition : 670000 reveils, 670000 echantillons, 0 figes, 0 incoherents, 58798 relus
+  ecart num_pas : min 98, max 102, 22665 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 670000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 67348943, i_a 26645 mA, w_m 100028 mrad/s, w_L 100009 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 680 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 680 s, liaison UDP
+  acquisition : 680000 reveils, 680000 echantillons, 0 figes, 0 incoherents, 59657 relus
+  ecart num_pas : min 98, max 102, 23033 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 680000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 68348953, i_a 26720 mA, w_m 100027 mrad/s, w_L 99995 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 690 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 690 s, liaison UDP
+  acquisition : 690000 reveils, 690000 echantillons, 0 figes, 0 incoherents, 60491 relus
+  ecart num_pas : min 98, max 102, 23367 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 690000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 69348963, i_a 26663 mA, w_m 99992 mrad/s, w_L 99994 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 700 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 700 s, liaison UDP
+  acquisition : 700000 reveils, 700000 echantillons, 0 figes, 0 incoherents, 61349 relus
+  ecart num_pas : min 98, max 102, 23701 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 700000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 70348973, i_a 26664 mA, w_m 99992 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 710 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5480 ns
+  periode de commande : min 49824 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 710 s, liaison UDP
+  acquisition : 710000 reveils, 710000 echantillons, 0 figes, 0 incoherents, 62264 relus
+  ecart num_pas : min 98, max 102, 24061 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 710000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 71348983, i_a 26660 mA, w_m 99993 mrad/s, w_L 99997 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 720 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49872 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 720 s, liaison UDP
+  acquisition : 720000 reveils, 720000 echantillons, 0 figes, 0 incoherents, 63140 relus
+  ecart num_pas : min 98, max 102, 24407 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 720000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 72348993, i_a 26668 mA, w_m 100000 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 730 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 730 s, liaison UDP
+  acquisition : 730000 reveils, 730000 echantillons, 0 figes, 0 incoherents, 64072 relus
+  ecart num_pas : min 98, max 102, 24747 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 730000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 73349003, i_a 26674 mA, w_m 100000 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 740 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5176 ns
+  periode de commande : min 49832 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 740 s, liaison UDP
+  acquisition : 740000 reveils, 740000 echantillons, 0 figes, 0 incoherents, 64952 relus
+  ecart num_pas : min 98, max 102, 25091 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 740000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 74349013, i_a 26657 mA, w_m 99999 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 750 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 750 s, liaison UDP
+  acquisition : 750000 reveils, 750000 echantillons, 0 figes, 0 incoherents, 65826 relus
+  ecart num_pas : min 98, max 102, 25437 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 750000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 75349023, i_a 26655 mA, w_m 99983 mrad/s, w_L 100003 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 760 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5196 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 760 s, liaison UDP
+  acquisition : 760000 reveils, 760000 echantillons, 0 figes, 0 incoherents, 66732 relus
+  ecart num_pas : min 98, max 102, 25799 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 760000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 76349033, i_a 26663 mA, w_m 100000 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 770 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 770 s, liaison UDP
+  acquisition : 770000 reveils, 770000 echantillons, 0 figes, 0 incoherents, 67587 relus
+  ecart num_pas : min 98, max 102, 26143 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 770000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 77349043, i_a 26645 mA, w_m 99992 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 780 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 780 s, liaison UDP
+  acquisition : 780000 reveils, 780000 echantillons, 0 figes, 0 incoherents, 68474 relus
+  ecart num_pas : min 98, max 102, 26499 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 780000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 78349053, i_a 26725 mA, w_m 99989 mrad/s, w_L 99992 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 790 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5216 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 790 s, liaison UDP
+  acquisition : 790000 reveils, 790000 echantillons, 0 figes, 0 incoherents, 69333 relus
+  ecart num_pas : min 98, max 102, 26819 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 790000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 79349063, i_a 26630 mA, w_m 100006 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 800 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 800 s, liaison UDP
+  acquisition : 800000 reveils, 800000 echantillons, 0 figes, 0 incoherents, 70169 relus
+  ecart num_pas : min 98, max 102, 27171 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 800000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 80349073, i_a 26704 mA, w_m 100040 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 810 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5430 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 810 s, liaison UDP
+  acquisition : 810000 reveils, 810000 echantillons, 0 figes, 0 incoherents, 71043 relus
+  ecart num_pas : min 98, max 102, 27543 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 810000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 81349083, i_a 26667 mA, w_m 99997 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 820 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5206 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 820 s, liaison UDP
+  acquisition : 820000 reveils, 820000 echantillons, 0 figes, 0 incoherents, 71945 relus
+  ecart num_pas : min 98, max 102, 27903 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 820000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 82349093, i_a 26637 mA, w_m 100015 mrad/s, w_L 100009 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 830 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49840 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 830 s, liaison UDP
+  acquisition : 830000 reveils, 830000 echantillons, 0 figes, 0 incoherents, 72795 relus
+  ecart num_pas : min 98, max 102, 28233 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 830000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 83349103, i_a 26665 mA, w_m 100026 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 840 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5240 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 840 s, liaison UDP
+  acquisition : 840000 reveils, 840000 echantillons, 0 figes, 0 incoherents, 73651 relus
+  ecart num_pas : min 98, max 102, 28547 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 840000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 84349113, i_a 26602 mA, w_m 99975 mrad/s, w_L 100003 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 850 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 850 s, liaison UDP
+  acquisition : 850000 reveils, 850000 echantillons, 0 figes, 0 incoherents, 74510 relus
+  ecart num_pas : min 98, max 102, 28883 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 850000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 85349123, i_a 26662 mA, w_m 99958 mrad/s, w_L 99996 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 860 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 860 s, liaison UDP
+  acquisition : 860000 reveils, 860000 echantillons, 0 figes, 0 incoherents, 75433 relus
+  ecart num_pas : min 98, max 102, 29237 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 860000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 86349133, i_a 26670 mA, w_m 99999 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 870 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49824 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 870 s, liaison UDP
+  acquisition : 870000 reveils, 870000 echantillons, 0 figes, 0 incoherents, 76317 relus
+  ecart num_pas : min 98, max 102, 29563 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 870000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 87349143, i_a 26718 mA, w_m 100032 mrad/s, w_L 99996 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 880 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 880 s, liaison UDP
+  acquisition : 880000 reveils, 880000 echantillons, 0 figes, 0 incoherents, 77220 relus
+  ecart num_pas : min 98, max 102, 29909 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 880000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 88349153, i_a 26709 mA, w_m 99981 mrad/s, w_L 99989 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 890 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 890 s, liaison UDP
+  acquisition : 890000 reveils, 890000 echantillons, 0 figes, 0 incoherents, 78090 relus
+  ecart num_pas : min 98, max 102, 30245 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 890000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 89349163, i_a 26651 mA, w_m 99997 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 900 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49852 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 900 s, liaison UDP
+  acquisition : 900000 reveils, 900000 echantillons, 0 figes, 0 incoherents, 78946 relus
+  ecart num_pas : min 98, max 102, 30573 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 900000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 90349173, i_a 26670 mA, w_m 99988 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 910 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5350 ns
+  periode de commande : min 49832 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 910 s, liaison UDP
+  acquisition : 910000 reveils, 910000 echantillons, 0 figes, 0 incoherents, 79803 relus
+  ecart num_pas : min 98, max 102, 30889 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 910000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 91349183, i_a 26640 mA, w_m 99999 mrad/s, w_L 100005 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10001 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 920 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5230 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 920 s, liaison UDP
+  acquisition : 920000 reveils, 920000 echantillons, 0 figes, 0 incoherents, 80688 relus
+  ecart num_pas : min 98, max 102, 31219 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 920000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 92349193, i_a 26645 mA, w_m 99960 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 930 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49824 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 930 s, liaison UDP
+  acquisition : 930000 reveils, 930000 echantillons, 0 figes, 0 incoherents, 81553 relus
+  ecart num_pas : min 98, max 102, 31535 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 930000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 93349203, i_a 26663 mA, w_m 99992 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 940 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 940 s, liaison UDP
+  acquisition : 940000 reveils, 940000 echantillons, 0 figes, 0 incoherents, 82435 relus
+  ecart num_pas : min 98, max 102, 31869 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 940000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 94349213, i_a 26705 mA, w_m 100037 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 950 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49840 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 950 s, liaison UDP
+  acquisition : 950000 reveils, 950000 echantillons, 0 figes, 0 incoherents, 83309 relus
+  ecart num_pas : min 98, max 102, 32183 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 950000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 95349223, i_a 26731 mA, w_m 100000 mrad/s, w_L 99991 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 960 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5236 ns
+  periode de commande : min 49824 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 960 s, liaison UDP
+  acquisition : 960000 reveils, 960000 echantillons, 0 figes, 0 incoherents, 84222 relus
+  ecart num_pas : min 98, max 102, 32505 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 960000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 96349233, i_a 26672 mA, w_m 99998 mrad/s, w_L 100001 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 970 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49840 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 970 s, liaison UDP
+  acquisition : 970000 reveils, 970000 echantillons, 0 figes, 0 incoherents, 85099 relus
+  ecart num_pas : min 98, max 102, 32839 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 970000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 97349243, i_a 26667 mA, w_m 100000 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 980 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49840 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 980 s, liaison UDP
+  acquisition : 980000 reveils, 980000 echantillons, 0 figes, 0 incoherents, 85956 relus
+  ecart num_pas : min 98, max 102, 33157 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 980000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 98349253, i_a 26660 mA, w_m 100002 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 990 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49824 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 990 s, liaison UDP
+  acquisition : 990000 reveils, 990000 echantillons, 0 figes, 0 incoherents, 86826 relus
+  ecart num_pas : min 98, max 102, 33501 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 17, max 67 / 1024, pertes 0
+  envoi : 990000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 99349263, i_a 26686 mA, w_m 100031 mrad/s, w_L 100003 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1000 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5186 ns
+  periode de commande : min 49832 ns, max 50154 ns (attendu 50000 ns)
+
+[r5_comm] t = 1000 s, liaison UDP
+  acquisition : 1000000 reveils, 1000000 echantillons, 0 figes, 0 incoherents, 87718 relus
+  ecart num_pas : min 98, max 102, 33817 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 67 / 1024, pertes 0
+  envoi : 1000000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 100349273, i_a 26676 mA, w_m 100025 mrad/s, w_L 100003 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1010 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5440 ns
+  periode de commande : min 49860 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1010 s, liaison UDP
+  acquisition : 1010000 reveils, 1010000 echantillons, 0 figes, 0 incoherents, 88572 relus
+  ecart num_pas : min 98, max 102, 34159 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1010000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 101349283, i_a 26654 mA, w_m 100009 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1020 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49832 ns, max 50174 ns (attendu 50000 ns)
+
+[r5_comm] t = 1020 s, liaison UDP
+  acquisition : 1020000 reveils, 1020000 echantillons, 0 figes, 0 incoherents, 89476 relus
+  ecart num_pas : min 98, max 102, 34533 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1020000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 102349293, i_a 26669 mA, w_m 99968 mrad/s, w_L 99998 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1030 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49848 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1030 s, liaison UDP
+  acquisition : 1030000 reveils, 1030000 echantillons, 0 figes, 0 incoherents, 90354 relus
+  ecart num_pas : min 98, max 102, 34869 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1030000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 103349303, i_a 26657 mA, w_m 100019 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1040 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5176 ns
+  periode de commande : min 49840 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1040 s, liaison UDP
+  acquisition : 1040000 reveils, 1040000 echantillons, 0 figes, 0 incoherents, 91205 relus
+  ecart num_pas : min 98, max 102, 35203 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1040000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 104349313, i_a 26658 mA, w_m 100000 mrad/s, w_L 100001 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1050 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49840 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 1050 s, liaison UDP
+  acquisition : 1050000 reveils, 1050000 echantillons, 0 figes, 0 incoherents, 92083 relus
+  ecart num_pas : min 98, max 102, 35547 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1050000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 105349323, i_a 26705 mA, w_m 100013 mrad/s, w_L 99995 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1060 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 1060 s, liaison UDP
+  acquisition : 1060000 reveils, 1060000 echantillons, 0 figes, 0 incoherents, 92979 relus
+  ecart num_pas : min 98, max 102, 35865 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1060000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 106349333, i_a 26712 mA, w_m 100007 mrad/s, w_L 99994 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1070 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5076 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1070 s, liaison UDP
+  acquisition : 1070000 reveils, 1070000 echantillons, 0 figes, 0 incoherents, 93858 relus
+  ecart num_pas : min 98, max 102, 36187 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1070000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 107349343, i_a 26707 mA, w_m 99987 mrad/s, w_L 99994 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1080 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1080 s, liaison UDP
+  acquisition : 1080000 reveils, 1080000 echantillons, 0 figes, 0 incoherents, 94746 relus
+  ecart num_pas : min 98, max 102, 36531 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1080000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 108349353, i_a 26672 mA, w_m 99990 mrad/s, w_L 99998 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1090 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49860 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1090 s, liaison UDP
+  acquisition : 1090000 reveils, 1090000 echantillons, 0 figes, 0 incoherents, 95638 relus
+  ecart num_pas : min 98, max 102, 36877 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1090000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 109349363, i_a 26676 mA, w_m 100001 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 4 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1100 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5196 ns
+  periode de commande : min 49840 ns, max 50174 ns (attendu 50000 ns)
+
+[r5_comm] t = 1100 s, liaison UDP
+  acquisition : 1100000 reveils, 1100000 echantillons, 0 figes, 0 incoherents, 96507 relus
+  ecart num_pas : min 98, max 102, 37241 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1100000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 110349373, i_a 26660 mA, w_m 99993 mrad/s, w_L 99997 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1110 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5470 ns
+  periode de commande : min 49880 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 1110 s, liaison UDP
+  acquisition : 1110000 reveils, 1110000 echantillons, 0 figes, 0 incoherents, 97423 relus
+  ecart num_pas : min 98, max 102, 37591 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1110000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 111349383, i_a 26732 mA, w_m 99992 mrad/s, w_L 99990 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1120 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1120 s, liaison UDP
+  acquisition : 1120000 reveils, 1120000 echantillons, 0 figes, 0 incoherents, 98315 relus
+  ecart num_pas : min 98, max 102, 37931 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1120000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 112349393, i_a 26676 mA, w_m 100001 mrad/s, w_L 100001 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1130 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5096 ns
+  periode de commande : min 49848 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1130 s, liaison UDP
+  acquisition : 1130000 reveils, 1130000 echantillons, 0 figes, 0 incoherents, 99178 relus
+  ecart num_pas : min 98, max 102, 38313 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1130000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 113349403, i_a 26706 mA, w_m 100034 mrad/s, w_L 99998 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1140 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1140 s, liaison UDP
+  acquisition : 1140000 reveils, 1140000 echantillons, 0 figes, 0 incoherents, 100083 relus
+  ecart num_pas : min 98, max 102, 38659 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1140000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 114349413, i_a 26747 mA, w_m 100017 mrad/s, w_L 99989 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1150 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1150 s, liaison UDP
+  acquisition : 1150000 reveils, 1150000 echantillons, 0 figes, 0 incoherents, 100962 relus
+  ecart num_pas : min 98, max 102, 38997 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1150000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 115349423, i_a 26655 mA, w_m 99976 mrad/s, w_L 99988 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1160 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49860 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1160 s, liaison UDP
+  acquisition : 1160000 reveils, 1160000 echantillons, 0 figes, 0 incoherents, 101839 relus
+  ecart num_pas : min 98, max 102, 39327 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1160000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 116349433, i_a 26676 mA, w_m 100016 mrad/s, w_L 100001 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1170 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49860 ns, max 50174 ns (attendu 50000 ns)
+
+[r5_comm] t = 1170 s, liaison UDP
+  acquisition : 1170000 reveils, 1170000 echantillons, 0 figes, 0 incoherents, 102723 relus
+  ecart num_pas : min 98, max 102, 39657 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1170000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 117349443, i_a 26663 mA, w_m 99992 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1180 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 1180 s, liaison UDP
+  acquisition : 1180000 reveils, 1180000 echantillons, 0 figes, 0 incoherents, 103619 relus
+  ecart num_pas : min 98, max 102, 40043 differents de 100
+  duree acquisition : max 9730 ns, moy 2362 ns ; periode : min 988 us, max 1012 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1180000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 118349453, i_a 26626 mA, w_m 99988 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10001 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1190 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5186 ns
+  periode de commande : min 49852 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1190 s, liaison UDP
+  acquisition : 1190000 reveils, 1190000 echantillons, 0 figes, 0 incoherents, 104494 relus
+  ecart num_pas : min 98, max 102, 40371 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1190000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 119349463, i_a 26652 mA, w_m 99995 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1200 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5086 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1200 s, liaison UDP
+  acquisition : 1200000 reveils, 1200000 echantillons, 0 figes, 0 incoherents, 105332 relus
+  ecart num_pas : min 98, max 102, 40707 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1200000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 120349473, i_a 26623 mA, w_m 99997 mrad/s, w_L 100010 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1210 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5480 ns
+  periode de commande : min 49832 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 1210 s, liaison UDP
+  acquisition : 1210000 reveils, 1210000 echantillons, 0 figes, 0 incoherents, 106211 relus
+  ecart num_pas : min 98, max 102, 41015 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1210000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 121349483, i_a 26645 mA, w_m 100022 mrad/s, w_L 100007 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1220 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5186 ns
+  periode de commande : min 49832 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 1220 s, liaison UDP
+  acquisition : 1220000 reveils, 1220000 echantillons, 0 figes, 0 incoherents, 107087 relus
+  ecart num_pas : min 98, max 102, 41333 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1220000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 122349493, i_a 26669 mA, w_m 100001 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1230 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49848 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 1230 s, liaison UDP
+  acquisition : 1230000 reveils, 1230000 echantillons, 0 figes, 0 incoherents, 107960 relus
+  ecart num_pas : min 98, max 102, 41681 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1230000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 123349503, i_a 26636 mA, w_m 100004 mrad/s, w_L 100006 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1240 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1240 s, liaison UDP
+  acquisition : 1240000 reveils, 1240000 echantillons, 0 figes, 0 incoherents, 108836 relus
+  ecart num_pas : min 98, max 102, 42043 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1240000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 124349513, i_a 26664 mA, w_m 99992 mrad/s, w_L 99993 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1250 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 1250 s, liaison UDP
+  acquisition : 1250000 reveils, 1250000 echantillons, 0 figes, 0 incoherents, 109736 relus
+  ecart num_pas : min 98, max 102, 42381 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1250000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 125349523, i_a 26661 mA, w_m 99987 mrad/s, w_L 100004 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1260 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1260 s, liaison UDP
+  acquisition : 1260000 reveils, 1260000 echantillons, 0 figes, 0 incoherents, 110639 relus
+  ecart num_pas : min 98, max 102, 42739 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1260000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 126349533, i_a 26657 mA, w_m 100020 mrad/s, w_L 100006 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1270 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5096 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1270 s, liaison UDP
+  acquisition : 1270000 reveils, 1270000 echantillons, 0 figes, 0 incoherents, 111511 relus
+  ecart num_pas : min 98, max 102, 43071 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1270000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 127349543, i_a 26671 mA, w_m 100000 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1280 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1280 s, liaison UDP
+  acquisition : 1280000 reveils, 1280000 echantillons, 0 figes, 0 incoherents, 112394 relus
+  ecart num_pas : min 98, max 102, 43379 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1280000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 128349553, i_a 26635 mA, w_m 99977 mrad/s, w_L 100002 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1290 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5096 ns
+  periode de commande : min 49824 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 1290 s, liaison UDP
+  acquisition : 1290000 reveils, 1290000 echantillons, 0 figes, 0 incoherents, 113317 relus
+  ecart num_pas : min 98, max 102, 43701 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1290000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 129349563, i_a 26697 mA, w_m 100027 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1300 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5086 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1300 s, liaison UDP
+  acquisition : 1300000 reveils, 1300000 echantillons, 0 figes, 0 incoherents, 114179 relus
+  ecart num_pas : min 98, max 102, 44035 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1300000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 130349573, i_a 26661 mA, w_m 99991 mrad/s, w_L 100001 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1310 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5490 ns
+  periode de commande : min 49832 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1310 s, liaison UDP
+  acquisition : 1310000 reveils, 1310000 echantillons, 0 figes, 0 incoherents, 115051 relus
+  ecart num_pas : min 98, max 102, 44381 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1310000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 131349583, i_a 26672 mA, w_m 100000 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1320 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49832 ns, max 50154 ns (attendu 50000 ns)
+
+[r5_comm] t = 1320 s, liaison UDP
+  acquisition : 1320000 reveils, 1320000 echantillons, 0 figes, 0 incoherents, 115928 relus
+  ecart num_pas : min 98, max 102, 44765 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1320000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 132349593, i_a 26706 mA, w_m 100027 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1330 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5236 ns
+  periode de commande : min 49852 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1330 s, liaison UDP
+  acquisition : 1330000 reveils, 1330000 echantillons, 0 figes, 0 incoherents, 116809 relus
+  ecart num_pas : min 98, max 102, 45089 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1330000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 133349603, i_a 26675 mA, w_m 99997 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1340 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49848 ns, max 50176 ns (attendu 50000 ns)
+
+[r5_comm] t = 1340 s, liaison UDP
+  acquisition : 1340000 reveils, 1340000 echantillons, 0 figes, 0 incoherents, 117691 relus
+  ecart num_pas : min 98, max 102, 45391 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1340000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 134349613, i_a 26640 mA, w_m 99985 mrad/s, w_L 99999 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1350 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5116 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1350 s, liaison UDP
+  acquisition : 1350000 reveils, 1350000 echantillons, 0 figes, 0 incoherents, 118570 relus
+  ecart num_pas : min 98, max 102, 45731 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1350000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 135349623, i_a 26658 mA, w_m 99997 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1360 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1360 s, liaison UDP
+  acquisition : 1360000 reveils, 1360000 echantillons, 0 figes, 0 incoherents, 119468 relus
+  ecart num_pas : min 98, max 102, 46075 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1360000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 136349633, i_a 26664 mA, w_m 100003 mrad/s, w_L 100003 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1370 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5200 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1370 s, liaison UDP
+  acquisition : 1370000 reveils, 1370000 echantillons, 0 figes, 0 incoherents, 120341 relus
+  ecart num_pas : min 98, max 102, 46427 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1370000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 137349643, i_a 26662 mA, w_m 99993 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1380 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49872 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1380 s, liaison UDP
+  acquisition : 1380000 reveils, 1380000 echantillons, 0 figes, 0 incoherents, 121199 relus
+  ecart num_pas : min 98, max 102, 46747 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1380000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 138349653, i_a 26662 mA, w_m 99997 mrad/s, w_L 100001 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1390 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5086 ns
+  periode de commande : min 49824 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1390 s, liaison UDP
+  acquisition : 1390000 reveils, 1390000 echantillons, 0 figes, 0 incoherents, 122091 relus
+  ecart num_pas : min 98, max 102, 47071 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1390000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 139349663, i_a 26722 mA, w_m 100025 mrad/s, w_L 99994 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1400 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1400 s, liaison UDP
+  acquisition : 1400000 reveils, 1400000 echantillons, 0 figes, 0 incoherents, 122943 relus
+  ecart num_pas : min 98, max 102, 47407 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1400000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 140349673, i_a 26620 mA, w_m 99964 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1410 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5410 ns
+  periode de commande : min 49860 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1410 s, liaison UDP
+  acquisition : 1410000 reveils, 1410000 echantillons, 0 figes, 0 incoherents, 123803 relus
+  ecart num_pas : min 98, max 102, 47741 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1410000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 141349683, i_a 26636 mA, w_m 99993 mrad/s, w_L 100009 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1420 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49824 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1420 s, liaison UDP
+  acquisition : 1420000 reveils, 1420000 echantillons, 0 figes, 0 incoherents, 124680 relus
+  ecart num_pas : min 98, max 102, 48095 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1420000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 142349693, i_a 26669 mA, w_m 100001 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1430 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49832 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1430 s, liaison UDP
+  acquisition : 1430000 reveils, 1430000 echantillons, 0 figes, 0 incoherents, 125546 relus
+  ecart num_pas : min 98, max 102, 48437 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1430000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 143349703, i_a 26590 mA, w_m 99962 mrad/s, w_L 100005 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1440 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5176 ns
+  periode de commande : min 49832 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 1440 s, liaison UDP
+  acquisition : 1440000 reveils, 1440000 echantillons, 0 figes, 0 incoherents, 126428 relus
+  ecart num_pas : min 98, max 102, 48771 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1440000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 144349713, i_a 26619 mA, w_m 99979 mrad/s, w_L 100007 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1450 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5096 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 1450 s, liaison UDP
+  acquisition : 1450000 reveils, 1450000 echantillons, 0 figes, 0 incoherents, 127312 relus
+  ecart num_pas : min 98, max 102, 49117 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1450000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 145349723, i_a 26672 mA, w_m 100036 mrad/s, w_L 100008 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10001 trames emises, 4 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1460 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49860 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1460 s, liaison UDP
+  acquisition : 1460000 reveils, 1460000 echantillons, 0 figes, 0 incoherents, 128203 relus
+  ecart num_pas : min 98, max 102, 49491 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1460000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 146349733, i_a 26633 mA, w_m 100005 mrad/s, w_L 100008 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1470 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5166 ns
+  periode de commande : min 49852 ns, max 50140 ns (attendu 50000 ns)
+
+[r5_comm] t = 1470 s, liaison UDP
+  acquisition : 1470000 reveils, 1470000 echantillons, 0 figes, 0 incoherents, 129068 relus
+  ecart num_pas : min 98, max 102, 49841 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1470000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 147349743, i_a 26685 mA, w_m 100018 mrad/s, w_L 100001 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1480 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49832 ns, max 50152 ns (attendu 50000 ns)
+
+[r5_comm] t = 1480 s, liaison UDP
+  acquisition : 1480000 reveils, 1480000 echantillons, 0 figes, 0 incoherents, 129962 relus
+  ecart num_pas : min 98, max 102, 50179 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1480000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 148349753, i_a 26678 mA, w_m 99987 mrad/s, w_L 99994 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1490 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5106 ns
+  periode de commande : min 49848 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1490 s, liaison UDP
+  acquisition : 1490000 reveils, 1490000 echantillons, 0 figes, 0 incoherents, 130821 relus
+  ecart num_pas : min 98, max 102, 50529 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1490000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 149349763, i_a 26662 mA, w_m 99992 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1500 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1500 s, liaison UDP
+  acquisition : 1500000 reveils, 1500000 echantillons, 0 figes, 0 incoherents, 131707 relus
+  ecart num_pas : min 98, max 102, 50889 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1500000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 150349773, i_a 26657 mA, w_m 100001 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1510 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5480 ns
+  periode de commande : min 49832 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1510 s, liaison UDP
+  acquisition : 1510000 reveils, 1510000 echantillons, 0 figes, 0 incoherents, 132570 relus
+  ecart num_pas : min 98, max 102, 51201 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1510000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 151349783, i_a 26687 mA, w_m 99971 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1520 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49824 ns, max 50174 ns (attendu 50000 ns)
+
+[r5_comm] t = 1520 s, liaison UDP
+  acquisition : 1520000 reveils, 1520000 echantillons, 0 figes, 0 incoherents, 133445 relus
+  ecart num_pas : min 98, max 102, 51535 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1520000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 152349793, i_a 26653 mA, w_m 99992 mrad/s, w_L 100003 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1530 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49846 ns, max 50148 ns (attendu 50000 ns)
+
+[r5_comm] t = 1530 s, liaison UDP
+  acquisition : 1530000 reveils, 1530000 echantillons, 0 figes, 0 incoherents, 134322 relus
+  ecart num_pas : min 98, max 102, 51873 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1530000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 153349803, i_a 26698 mA, w_m 100003 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1540 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5286 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1540 s, liaison UDP
+  acquisition : 1540000 reveils, 1540000 echantillons, 0 figes, 0 incoherents, 135210 relus
+  ecart num_pas : min 98, max 102, 52199 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1540000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 154349813, i_a 26679 mA, w_m 99981 mrad/s, w_L 99997 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1550 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5096 ns
+  periode de commande : min 49880 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1550 s, liaison UDP
+  acquisition : 1550000 reveils, 1550000 echantillons, 0 figes, 0 incoherents, 136101 relus
+  ecart num_pas : min 98, max 102, 52579 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1550000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 155349823, i_a 26704 mA, w_m 100027 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1560 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50154 ns (attendu 50000 ns)
+
+[r5_comm] t = 1560 s, liaison UDP
+  acquisition : 1560000 reveils, 1560000 echantillons, 0 figes, 0 incoherents, 136976 relus
+  ecart num_pas : min 98, max 102, 52905 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1560000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 156349833, i_a 26702 mA, w_m 100005 mrad/s, w_L 99995 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1570 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5136 ns
+  periode de commande : min 49824 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1570 s, liaison UDP
+  acquisition : 1570000 reveils, 1570000 echantillons, 0 figes, 0 incoherents, 137852 relus
+  ecart num_pas : min 98, max 102, 53235 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1570000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 157349843, i_a 26635 mA, w_m 99971 mrad/s, w_L 99991 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 4 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1580 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49852 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1580 s, liaison UDP
+  acquisition : 1580000 reveils, 1580000 echantillons, 0 figes, 0 incoherents, 138751 relus
+  ecart num_pas : min 98, max 102, 53577 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1580000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 158349853, i_a 26679 mA, w_m 99989 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1590 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49840 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1590 s, liaison UDP
+  acquisition : 1590000 reveils, 1590000 echantillons, 0 figes, 0 incoherents, 139649 relus
+  ecart num_pas : min 98, max 102, 53901 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1590000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 159349863, i_a 26665 mA, w_m 100011 mrad/s, w_L 100002 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1600 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5166 ns
+  periode de commande : min 49840 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1600 s, liaison UDP
+  acquisition : 1600000 reveils, 1600000 echantillons, 0 figes, 0 incoherents, 140523 relus
+  ecart num_pas : min 98, max 102, 54243 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1600000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 160349873, i_a 26654 mA, w_m 100020 mrad/s, w_L 100008 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1610 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5460 ns
+  periode de commande : min 49872 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1610 s, liaison UDP
+  acquisition : 1610000 reveils, 1610000 echantillons, 0 figes, 0 incoherents, 141413 relus
+  ecart num_pas : min 98, max 102, 54581 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1610000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 161349883, i_a 26679 mA, w_m 100003 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1620 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49824 ns, max 50168 ns (attendu 50000 ns)
+
+[r5_comm] t = 1620 s, liaison UDP
+  acquisition : 1620000 reveils, 1620000 echantillons, 0 figes, 0 incoherents, 142297 relus
+  ecart num_pas : min 98, max 102, 54917 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1620000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 162349893, i_a 26669 mA, w_m 99997 mrad/s, w_L 99999 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1630 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5186 ns
+  periode de commande : min 49868 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1630 s, liaison UDP
+  acquisition : 1630000 reveils, 1630000 echantillons, 0 figes, 0 incoherents, 143164 relus
+  ecart num_pas : min 98, max 102, 55257 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1630000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 163349903, i_a 26634 mA, w_m 99997 mrad/s, w_L 100008 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1640 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49840 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1640 s, liaison UDP
+  acquisition : 1640000 reveils, 1640000 echantillons, 0 figes, 0 incoherents, 144022 relus
+  ecart num_pas : min 98, max 102, 55587 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1640000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 164349913, i_a 26679 mA, w_m 100003 mrad/s, w_L 100000 mrad/s, rapport 75
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1650 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49872 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1650 s, liaison UDP
+  acquisition : 1650000 reveils, 1650000 echantillons, 0 figes, 0 incoherents, 144903 relus
+  ecart num_pas : min 98, max 102, 55929 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1650000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 165349923, i_a 26657 mA, w_m 100000 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1660 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5156 ns
+  periode de commande : min 49832 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1660 s, liaison UDP
+  acquisition : 1660000 reveils, 1660000 echantillons, 0 figes, 0 incoherents, 145761 relus
+  ecart num_pas : min 98, max 102, 56285 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1660000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 166349933, i_a 26664 mA, w_m 99992 mrad/s, w_L 99996 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 3 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1670 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49832 ns, max 50156 ns (attendu 50000 ns)
+
+[r5_comm] t = 1670 s, liaison UDP
+  acquisition : 1670000 reveils, 1670000 echantillons, 0 figes, 0 incoherents, 146634 relus
+  ecart num_pas : min 98, max 102, 56633 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1670000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 167349943, i_a 26646 mA, w_m 100033 mrad/s, w_L 100009 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 2 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1680 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5146 ns
+  periode de commande : min 49832 ns, max 50160 ns (attendu 50000 ns)
+
+[r5_comm] t = 1680 s, liaison UDP
+  acquisition : 1680000 reveils, 1680000 echantillons, 0 figes, 0 incoherents, 147527 relus
+  ecart num_pas : min 98, max 102, 56971 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1680000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 168349953, i_a 26675 mA, w_m 100034 mrad/s, w_L 100004 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 1 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0
+
+[R5 coeur 0] t = 1690 s : 200000 pas de commande, 0 manques (total depuis le depart : 0)
+  controle_pas() : moyenne 590 ns, max 930 ns ; interruption complete : max 5126 ns
+  periode de commande : min 49860 ns, max 50166 ns (attendu 50000 ns)
+
+[r5_comm] t = 1690 s, liaison UDP
+  acquisition : 1690000 reveils, 1690000 echantillons, 0 figes, 0 incoherents, 148401 relus
+  ecart num_pas : min 98, max 102, 57339 differents de 100
+  duree acquisition : max 9730 ns, moy 2360 ns ; periode : min 987 us, max 1013 us
+  tampon : niveau 18, max 68 / 1024, pertes 0
+  envoi : 1690000 ok, 0 echecs, duree max 61208 ns (attente de place dans la FIFO comprise, tache endormie)
+  consignes : 2 acceptees, 0 hors bornes, 0 trames rejetees, compteur -1696858697, derniere w* 100000 mrad/s T_L 8000 mN.m
+  dernier : num_pas 169349963, i_a 26659 mA, w_m 100001 mrad/s, w_L 100000 mrad/s, rapport 76
+  GEM2 (depuis le bilan precedent) : 10000 trames emises, 4 recues, vitesse 100 Mbit/s
+  GEM2 erreurs de reception : FCS 0, symbole 0, alignement 0, longueur 0, ressources 0, debordement 0

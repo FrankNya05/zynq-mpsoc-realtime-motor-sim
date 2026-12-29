@@ -1,0 +1,17 @@
+Fichier de mesures : C:/Real_time_projects/GEI-1093_Projet/zynq-mpsoc-realtime-motor-sim/docs/validation/essai_couple_5-8_20261229_150422.csv
+Instant de l'échelon (temps de simulation de la carte) : 365.650 s
+Enregistrement : 1 s avant, 3 s après
+
+Essai : échelon de couple résistif
+==================================
+Couple résistif               : 5 → 8 N·m
+Consigne de vitesse           : 100.000 rad/s
+ω_L avant l'échelon           : 99.997 rad/s
+Écart maximal de ω_L          : -2.769 rad/s
+Écart maximal relatif         : -2.77 %
+Temps de rétablissement à 2 % : 0.1600 s
+Erreur statique               : 0.7922 rad/s
+i_a avant l'échelon           : 16.68 A
+i_a finale                    : 26.70 A
+
+Remarque : ω_L évolue encore à la fin de l'essai : régime établi non atteint (allonger l'essai)
